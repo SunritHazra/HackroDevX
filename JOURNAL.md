@@ -1,4 +1,4 @@
-<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/fffe48a3-bd1f-4d1a-819c-282c9ccdbd75" />---
+---
 
 Title: HackroDevX
 Author: Sunrit Hazra  
