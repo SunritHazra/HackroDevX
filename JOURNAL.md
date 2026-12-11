@@ -1,10 +1,16 @@
----
-**Title:** HackroDevX  
-**Author:** Sunrit Hazra  
-**Description:** A development board (devboard) based on Raspberry Pi RP2040 SoC with USB-C connectivity.
-**Created on:** 2026-06-30  
-**Designing Progress (%): 90%**
-**Building Progress (%): 0%**
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/fffe48a3-bd1f-4d1a-819c-282c9ccdbd75" />---
+
+Title: HackroDevX
+Author: Sunrit Hazra  
+Description: A development board (devboard) based on the Raspberry Pi RP2040 SoC with USB-C connectivity.
+Created on: 06-30-2026  
+Started on: 27-06-2026
+Updated on: 11-12-2026
+Designing Progress (%): 90%
+Building Progress (%): 0%
+PC (Laptop) Used: ASUS Vivobook 15 X540UAR
+Credits: Forge YSWS — Hack Club (USA)
+
 ---
 
 # Day 1 — 27.06.2026: Drawing the Schematic, Assigning Footprints & Placing Components
@@ -76,7 +82,7 @@ From there I placed the two big 1x20 headers using Positioning Tools against the
 
 By the end of the day I had every component placed except some capacitors and resistors and the board outline drawn, but nothing routed yet.
 
-Here's the lapse of today's session: [HackroDevX-LPS-1-D1](https://lapse.hackclub.com/timelapse/FK_UCOY82zEO)
+Here's the lapse of today's session: [HDX-LPS-1-D1](https://lapse.hackclub.com/timelapse/FK_UCOY82zEO)
 
 **Total time spent: 3h 15m**
 
@@ -98,7 +104,7 @@ Here's a glimpse of what I had achieved by the end of the day:
 
 <img width="1365" height="708" alt="image" src="https://github.com/user-attachments/assets/65aa217f-e758-4a21-a872-f5569a3b56e7" />
 
-Here're the lapses of today's session: [HackroDevX-LPS-2-D2-1](https://lapse.hackclub.com/timelapse/aFMjs7GqHVZj) and [HackroDevX-LPS-2-D2-2](https://lapse.hackclub.com/timelapse/7HHVShKjE44z)
+Here're the lapses of today's session: [HDX-LPS-2-D2-1](https://lapse.hackclub.com/timelapse/aFMjs7GqHVZj) and [HDX-LPS-2-D2-2](https://lapse.hackclub.com/timelapse/7HHVShKjE44z)
 
 **Total time spent: 2h 20m**
 
@@ -142,7 +148,7 @@ Here's the JLCPCB BOM:
 
 With the BOM fully matched, I've landed at the JLCPCB cart, everything uploaded and matched, but not checked out yet.
 
-Here's the lapse of today's session: [HackroDevX-LPS-3-D3](https://lapse.hackclub.com/timelapse/XPbqHUrSpcms)
+Here's the lapse of today's session: [HDX-LPS-3-D3](https://lapse.hackclub.com/timelapse/XPbqHUrSpcms)
 
 **Total time spent: 6h 10m**
 
@@ -168,9 +174,9 @@ Day #3
 
 1. I also fixed a major bottleneck of the project: the crazy length difference between the D+ and D- length. It was a whopping 6.5 mm+ in different and the maximum I could afford was 0.2 mm. At the time, I did not realize that it would have major drawback with the fast incoming data. Anyways, I fixed it by moving the switch a little to the right and unconnecting some nets. Then, using differential pair, I properly routed them and made sure that the difference between their length is minimal. With that ensured, I connected the things that I had moved and unrouted.
 
-2. After the lapse [HackroDevX-LPS-4-D4-1](https://lapse.hackclub.com/timelapse/-wHSsLC3JRmy), I started another lapse where I logged Day 3 full. But unfortunately, the second lapse failed and didn't compile. The time I took for the failed session was roughly a little over one hour. Like, 1 hour 4 minutes or something.
+2. After the lapse [HDX-LPS-4-D4-1](https://lapse.hackclub.com/timelapse/-wHSsLC3JRmy), I started another lapse where I logged Day 3 full. But unfortunately, the second lapse failed and didn't compile. The time I took for the failed session was roughly a little over one hour. Like, 1 hour 4 minutes or something.
 
-Here're the lapses of today's session: [HackroDevX-LPS-4-D4-1](https://lapse.hackclub.com/timelapse/-wHSsLC3JRmy) and [HackroDevX-LPS-4-D4-2]()
+Here're the lapses of today's session: [HDX-LPS-4-D4-1](https://lapse.hackclub.com/timelapse/-wHSsLC3JRmy) and [HDX-LPS-4-D4-2]()
 
 **Total time spent: 5h 15m**
 
@@ -197,7 +203,7 @@ With this, the only things left incomplte are as follows:
 - Adding images and renders.
 - Completeing the Order by choosing components.
 
-Here's the lapse of today's session: [HackroDevX-LPS-5-D5](https://lapse.hackclub.com/timelapse/kIgZJ82Pi4lN)
+Here's the lapse of today's session: [HDX-LPS-5-D5](https://lapse.hackclub.com/timelapse/kIgZJ82Pi4lN)
 
 **Total time spent: 5h 20m**
 
@@ -221,8 +227,43 @@ Here's a screenshot of the repository itself:
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d92322a7-df56-4e54-bfd9-afdfd7a26506" />
 
-Here's the lapse of today's session: [HackroDevX-LPS-6-D6]()
+Here's the lapse of today's session: [HDX-LPS-6-D6](https://lapse.hackclub.com/timelapse/QloNJHR3ImSF)
 
 **Total time spent: 2h 40m**
+
+---
+
+# Day 7 — 11.12.2026: Adding LED, WiFi/Bluetooth, and Circuit Protection to Schematic [incomplete]
+
+On 31 July, 2026, I got this project returned for changes with this message: 
+
+"Hey! Nice project, your journals are really detailed, and it seems like a lot of effort was put into this. I cannot approve this because this is in violation of one of the guidelines of Forge. This project needs to be unique and cannot just be a 1:1 copy of a tutorial project. You can try to implement additional features to it, such as wifi/bluetooth or add circuit protection.
+
+Your PCB seems to have silkscreen getting clipped. This means that your silkscreen will not come out the way you might intend it to be. You should fix it by moving it or adjusting the size. Also, your PCB is really messy right now, mainly because of your ground and 3V3 traces. Try to adjust your GND plane settings so that you can avoid having ground traces. Other than that, this looks good. Reply in this thread if you have any questions or think I made a mistake."
+
+I don't know how I overlooked the fact that this was a 1-1 copy of the guide. So, as he suggested, I decided to add both circuit protection and bluetooth/WiFi, along with an LED on the GPIO25 pin of the RP2040.
+
+The first step was to add an LED. Here's how I added the LED:
+
+1. Added a 470 Ω resistor and connected it to the GPIO25 pin of the RP2040.
+2. Added an LED with the anode connected to the 470 Ω resistor, and the cathode connected to GND.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/c7b5fc27-234a-4547-be93-86e62abdefdd" />
+
+Setting GPIO25 HIGH (3.3V) turns the LED on; setting it LOW (0V) turns it off.
+
+The next step was to add the WiFi/Bluetooth module. Here's how I replaced the regulator first and then added the WiFi/Bluetooth:
+
+1. I did a little bit of research and found ESP32-C3-MINI-1 to be the most convenient to use with RP2040. But adding this meant that I had to change the shape of my devboard. But I was fine with it and added it.
+2. I started adding the connections, using [this](https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf) datasheet as a reference.
+3. But I soon came to know that a combined RP2040 and ESP32-C3-MINI-1 system needs at least a 500 mA to 600 mA 3.3V regulator. But the regulator that I was using was MCP1700x-330xxTT, which gives 250 mA output. So, I replaced it with AP2112K-3.3.
+4. Connected the VIN to VBUS and VOUT to +3V3.
+5. I read [this](https://www.diodes.com/assets/Datasheets/AP2112.pdf) datasheet to know what to do with the enable pin. To make sure the output is 3.3 V every time it is on, I connected it to VBUS.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/0a42e55d-17b5-497d-8fec-6356850ead6e" />
+
+Here's the lapse of today's session: [HDX-LPS-7-D7](https://lapse.hackclub.com/timelapse/YzZpWIUSAsCS)
+
+**Total time spent: 4h 10m**
 
 ---
