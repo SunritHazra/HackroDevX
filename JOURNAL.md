@@ -262,8 +262,50 @@ The next step was to add the WiFi/Bluetooth module. Here's how I replaced the re
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/0a42e55d-17b5-497d-8fec-6356850ead6e" />
 
+Next, it was time for the ESP32-C3-MINI-1.
+
+I began by connecting the 3V3 and GND with capacitors and arranging the schematic. Initially, I connected the GPIO pins of the RP2040 with the ESP GPIOs, directly shorting them. But then, I read through [this](https://documentation.espressif.com/esp32-c3_datasheet_en.pdf#cd-pins-peri-assignment) datasheet to understand how to connect the RP2040 with the ESP32-C3-MINI-1. I found out that they use the UART protocol to communicate. This meant that I have to connect them alternatively instead of directly.
+
+Here's how I wired the ESP-CE-MINI-1:
+
+1. **Power & Decoupling:** Connected the `3V3` pin (pin 3) to `+3V3` along with `10 µF` (`C19`) and `100 nF` (`C20`) decoupling capacitors to stabilize the rail during Wi-Fi/BLE TX current spikes (up to ~350 mA), and tied all ground pins (`1, 2, 11, 14, 36–53`, including the thermal `EPAD`) to `GND`.
+2. **Crossed UART:** Connected RP2040 `GPIO00` (UART0 TX) to ESP32-C3 `GPIO20` (`U0RXD`, pin 30), and RP2040 `GPIO01` (UART0 RX) to ESP32-C3 `GPIO21` (`U0TXD`, pin 31).
+3. **Enable & Reset Delay:** Added a `10 kΩ` pull-up resistor (`R9`) to `+3V3` and a `1 µF` capacitor (`C18`) to `GND` on the `EN` pin (pin 8), along with a tactile reset button (`SW2`) to `GND` to ensure proper power-up timing (`tSTBL`).
+4. **Boot Strapping Pins:** Added `10 kΩ` pull-up resistors to `+3V3` on the strapping pins—`GPIO8` (`R11`), `GPIO9` (`R10`), and `GPIO2` (`R12`, shared with `GPIO16`)—so the module reliably boots into normal SPI flash mode. I also added a boot button (`SW3`) on `GPIO9` to `GND` to allow entering Joint Download Boot mode for flashing.
+5. **Extra GPIO Breakout:** Broke out remaining usable GPIOs (`GPIO03`, `GPIO04`, `GPIO05`, `GPIO10`) to headers (`J2` and `J5`) and marked unused/reserved pins (`NC`, `GPIO06`, `GPIO07`, `GPIO18`, `GPIO19`) with no-connect flags.
+
+Final schematic by the end of the day.
+
+<img width="1000" height="707" alt="image" src="https://github.com/user-attachments/assets/f0c6ecaf-324e-4956-852d-941d80ac4ebd" />
+
 Here's the lapse of today's session: [HDX-LPS-7-D7](https://lapse.hackclub.com/timelapse/YzZpWIUSAsCS)
 
 **Total time spent: 4h 10m**
+
+---
+
+# Day 8 — 12.12.2026: 
+
+I began by cleaning up the completed schematic first.
+
+<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/9982745d-14a4-46df-9abd-ce66ccfafef7" />
+
+added circuit protection
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/81a39fc6-e7eb-48a0-add9-8aa007d9ccd7" />
+
+added led
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/d4fc8076-0f3a-403a-92dc-5679282740dd" />
+
+
+
+With the 
+
+
+
+Here's the lapse of today's session: [HDX-LPS-8-D8]()
+
+**Total time spent: 0h 00m**
 
 ---
