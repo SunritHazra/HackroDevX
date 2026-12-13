@@ -304,8 +304,8 @@ With the
 
 
 
-Here's the lapse of today's session: [HDX-LPS-8-D8]()
+Here's the lapse of today's session: [HDX-LPS-8-D8](https://lapse.hackclub.com/timelapse/78sIGIk0csEw)
 
-**Total time spent: 0h 00m**
+**Total time spent: 1h 05m**
 
 ---
