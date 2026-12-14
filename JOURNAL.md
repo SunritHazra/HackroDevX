@@ -309,3 +309,15 @@ Here's the lapse of today's session: [HDX-LPS-8-D8](https://lapse.hackclub.com/t
 **Total time spent: 1h 05m**
 
 ---
+
+# Day 9 — 14.12.2026: 
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/7afb065b-d175-4cac-87c0-95260775de06" />
+
+
+
+Here's the lapse of today's session: [HDX-LPS-9-D9]()
+
+**Total time spent: 0h 00m**
+
+---
