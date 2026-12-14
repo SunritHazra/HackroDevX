@@ -1,4 +1,4 @@
----
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/98e50f7a-30b1-4152-aa00-8ec73a10407e" /><img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/23edd4bb-85d8-47c5-b909-6373aaf7294d" /><img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/e80cbf28-0508-423b-b581-b36bae44e53b" />---
 
 Title: HackroDevX
 Author: Sunrit Hazra  
@@ -213,11 +213,11 @@ Here's the lapse of today's session: [HDX-LPS-5-D5](https://lapse.hackclub.com/t
 
 Today was the final day of the engineering process of this project.
 
-Yesterday, I wrote the Readme, Journals and everything but I didn't add the images or even capture the renders needed for my project, out of my tiredness (and lazyness). Thus, today I added the images and renders, as well as completed the cart order by selecting all the components.
+Yesterday, I wrote the README, journals, and everything, but I didn't add the images or even capture the renders needed for my project, out of my tiredness (and lazyness). Thus, today I added the images and renders, as well as completed the cart order by selecting all the components.
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/12cce5b1-2e7d-4bdb-bf8a-478fdbdefa81" />
 
-This is the screenshot of the order pending for payment, with a cost breakdown.
+This is a screenshot of the order pending payment, with a cost breakdown.
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/39e94a04-61f3-44fb-a425-d15d3adf34f7" />
 
@@ -278,6 +278,8 @@ Final schematic by the end of the day.
 
 <img width="1000" height="707" alt="image" src="https://github.com/user-attachments/assets/f0c6ecaf-324e-4956-852d-941d80ac4ebd" />
 
+But I still hadn't added the circuit protection.
+
 Here's the lapse of today's session: [HDX-LPS-7-D7](https://lapse.hackclub.com/timelapse/YzZpWIUSAsCS)
 
 **Total time spent: 4h 10m**
@@ -286,23 +288,21 @@ Here's the lapse of today's session: [HDX-LPS-7-D7](https://lapse.hackclub.com/t
 
 # Day 8 — 12.12.2026: 
 
-I began by cleaning up the completed schematic first.
+I began by cleaning up the schematic from the last day first. I arranged the capacitors across +3V3 and GND from throughout the different symbols into a designated area with all the capacitors. I also realised that a new connector pins isn't necessary and would take up space. So, I removed it and utilised the remaining pins of the existing connector pins, which were connected to GND.
 
 <img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/9982745d-14a4-46df-9abd-ce66ccfafef7" />
 
-added circuit protection
+Then it was time to add the circuit protection for the devboard. I chose to add USBLC6-2SC6. The USBLC6-2SC6 is an STMicroelectronics low-capacitance ESD and transient voltage suppression (TVS) diode array in an SOT-23-6 (SOT23-6L) package. I read [this](https://www.st.com/resource/en/datasheet/cd00050750.pdf) datasheet and made the connection like this:
+
+USB D+ went to pins 1 and 6. USB D- went to pins 3 and 4. VBUS went to pin 5, and GND went to pin 2.
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/81a39fc6-e7eb-48a0-add9-8aa007d9ccd7" />
 
-added led
+Then I also decided to add an LED for the dev board to indicate when it is powered on. So, the anode went to +3V3 through a 1 kΩ resistor, and the cathode went to GND. With this, I could make sure that the dev board is powered on.
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/d4fc8076-0f3a-403a-92dc-5679282740dd" />
 
-
-
-With the 
-
-
+With the LEDs and circuit protection added, the schematic is basically complete. ERC was a success. 
 
 Here's the lapse of today's session: [HDX-LPS-8-D8](https://lapse.hackclub.com/timelapse/78sIGIk0csEw)
 
@@ -312,12 +312,58 @@ Here's the lapse of today's session: [HDX-LPS-8-D8](https://lapse.hackclub.com/t
 
 # Day 9 — 14.12.2026: 
 
+Since there were new components added, I wanted to make sure there is enough headroom for the current. I decided to replace the AP2112K regulator with the AP63203WU buck converter instead. The AP63203 is a 2A synchronous buck (step-down) DC-DC converter IC from Diodes Incorporated that steps down a 3.8V–32V input to a fixed 3.3V output. I followed [this](https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf) datasheet for the connections.
+
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/7afb065b-d175-4cac-87c0-95260775de06" />
 
+This is what the schematic looks like now:
 
+<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/a58f9a7a-d6f9-4ebd-b200-f8fdfc93b6f0" />
 
-Here's the lapse of today's session: [HDX-LPS-9-D9]()
+But for readability, I also arranged the symbol blocks in a new way.
 
-**Total time spent: 0h 00m**
+<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/a3abd7c8-1ca0-4c34-ae36-8e7f038c85b4" />
+
+Then I made two minor changes: I added the ESP_GPIO08 with a 10 kΩ resistor to +3V3, renamed the net label connected to the ESP32's GPIO2 from GPIO16 to ESP_GPIO02, and added a 10 kΩ resistor from +3V3 to RUN.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/bd92052a-9f23-4447-9511-adb4bfe61d0e" />
+
+With this, the schematic was complete. I ran ERC and deleted the remaining problems with the flags. I also checked the schematic using ChatGPT for assurance.
+
+<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/ca695f11-6b58-433a-a628-e63f37cd23a0" />
+
+I was then able to finally get started with footprint selection for the components.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/c714375e-87e4-44b1-8a86-7cbdb2d0b96d" />
+
+For both the LEDs, I chose LED_SMD:LED_0603_1608Metric.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/4d779788-4ea6-4d5c-8fca-f9022a6811b6" />
+
+For the inductor, I chose Inductor_SMD:L_Taiyo-Yuden_NR-40xx_HandSoldering.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/b4c34b9d-ce02-4c6e-a6ac-b4646c148eb3" />
+
+For R8 to R15 I chose Resistor_SMD:R_0402_1005Metric.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/9dcff88a-6e35-4c1d-a1c3-d51666f688b1" />
+
+For the SW2 and SW3, I chose Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK.
+
+Then I downloaded ESP32-C3-MINI-1_HandSoldering.kicad_mod from [here](https://cadlab.io/project/27498/main/files/kicad-libraries-main/footprints/Espressif.pretty/ESP32-C3-MINI-1_HandSoldering.kicad_mod) and imported it into KiCad. Then I chose it for the ESP32-MINI-1.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/82a3b027-6d5d-4b7d-8767-4c94b066b6b8" />
+
+With this, I imported the changes into the PCB:
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/19faa828-c117-4f4e-8b67-3fa2dcd9ca3e" />
+
+changed board dimensions to 51x25
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/7a861ae4-6203-4992-ba19-4c7cac106e6e" />
+
+Here's the lapse of today's session: [HDX-LPS-9-D9](https://lapse.hackclub.com/timelapse/7u9qt7TL1hzu)
+
+**Total time spent: 2h 50m**
 
 ---
