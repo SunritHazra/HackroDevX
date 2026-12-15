@@ -374,10 +374,16 @@ Here's the lapse of today's session: [HDX-LPS-9-D9](https://lapse.hackclub.com/t
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/d0d84766-5a62-4de0-a812-7425cdde9a4f" />
 
-<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/c8afa96f-4b92-40c9-b62c-8f38299ec5b8" />
+Routed everything except the grounds.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/2be1769c-c1b7-44a6-93a7-351ecddfa18b" />
+
+cleared all errors.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/4ae9d983-9a49-4677-bb07-1f7872fb67dc" />
 
 Here's the lapse of today's session: [HDX-LPS-10-D10]()
 
-**Total time spent: 0h 00m**
+**Total time spent: 5h 00m**
 
 ---
