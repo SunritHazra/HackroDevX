@@ -5,7 +5,7 @@ Author: Sunrit Hazra
 Description: A development board (devboard) based on the Raspberry Pi RP2040 SoC with USB-C connectivity.
 Created on: 06-30-2026  
 Started on: 27-06-2026
-Updated on: 13-12-2026
+Updated on: 15-12-2026
 Designing Progress (%): 90%
 Building Progress (%): 0%
 PC (Laptop) Used: ASUS Vivobook 15 X540UAR
@@ -62,7 +62,7 @@ And I fixed it carefully by understanding what the connections meant.
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/6a7e96a0-3e53-44df-ba0f-44bcd3efd251" />
 
-Next came footprints. For the most part I stuck close to what the guide uses, since JLCPCB's basic/extended part split makes a lot of these decisions for you anyway:
+Next came footprints. For the most part, I stuck close to what the guide uses, since JLCPCB's basic/extended part split makes a lot of these decisions for you anyway:
 
 - **RP2040:** QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm, straight off the datasheet.
 - **Decoupling capacitors and resistors:** 0402 for all the small signal caps and resistors, since anything smaller gets hard to hand-place and 0402 is plenty stable for low current.
@@ -78,7 +78,7 @@ Because I swapped in a different crystal than the guide's reference part, its lo
 
 With footprints assigned, I switched over to the PCB editor and hit F8 to update the PCB from the schematic. I drew the board outline next: the guide uses a compact **21×51mm** Pico-shaped outline, but I gave myself more breathing room (length) unintentionally and sized mine at **21mm × 51.5mm** instead.
 
-From there I placed the two big 1x20 headers using Positioning Tools against the board's corners, then placed the RP2040 dead center then moved it a little down, the USB-C connector up near the top edge, the LDO close to VBUS, the flash memory right next to the RP2040's QSPI pins, and the crystal tight against XIN/XOUT with its load caps and damping resistor sitting right beside it. Then I went through and grouped all the decoupling caps next to whichever pins they were actually decoupling, RP2040 caps together, LDO bulk caps together, and so on.
+From there, I placed the two big 1x20 headers using Positioning Tools against the board's corners, then placed the RP2040 dead center then moved it a little down, the USB-C connector up near the top edge, the LDO close to VBUS, the flash memory right next to the RP2040's QSPI pins, and the crystal tight against XIN/XOUT with its load caps and damping resistor sitting right beside it. Then I went through and grouped all the decoupling caps next to whichever pins they were actually decoupling, RP2040 caps together, LDO bulk caps together, and so on.
 
 By the end of the day I had every component placed except some capacitors and resistors and the board outline drawn, but nothing routed yet.
 
@@ -286,7 +286,7 @@ Here's the lapse of today's session: [HDX-LPS-7-D7](https://lapse.hackclub.com/t
 
 ---
 
-# Day 8 — 12.12.2026: 
+# Day 8 — 12.12.2026: Adding Circuit Protection
 
 I began by cleaning up the schematic from the last day first. I arranged the capacitors across +3V3 and GND from throughout the different symbols into a designated area with all the capacitors. I also realised that a new connector pins isn't necessary and would take up space. So, I removed it and utilised the remaining pins of the existing connector pins, which were connected to GND.
 
@@ -310,7 +310,7 @@ Here's the lapse of today's session: [HDX-LPS-8-D8](https://lapse.hackclub.com/t
 
 ---
 
-# Day 9 — 14.12.2026: 
+# Day 9 — 14.12.2026: Completing the Schematic & Arranging the Components on PCB
 
 Since there were new components added, I wanted to make sure there is enough headroom for the current. I decided to replace the AP2112K regulator with the AP63203WU buck converter instead. The AP63203 is a 2A synchronous buck (step-down) DC-DC converter IC from Diodes Incorporated that steps down a 3.8V–32V input to a fixed 3.3V output. I followed [this](https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf) datasheet for the connections.
 
@@ -365,5 +365,19 @@ changed board dimensions to 51x25
 Here's the lapse of today's session: [HDX-LPS-9-D9](https://lapse.hackclub.com/timelapse/7u9qt7TL1hzu)
 
 **Total time spent: 2h 50m**
+
+---
+
+# Day 10 — 15.12.2026: 
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/6ae41476-dfbc-43c6-933e-7c646416f67d" />
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/d0d84766-5a62-4de0-a812-7425cdde9a4f" />
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/c8afa96f-4b92-40c9-b62c-8f38299ec5b8" />
+
+Here's the lapse of today's session: [HDX-LPS-10-D10]()
+
+**Total time spent: 0h 00m**
 
 ---
