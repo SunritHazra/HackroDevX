@@ -419,9 +419,12 @@ I also fixed the position of the Silkscreen text on both sides of the PCB. I als
 
 I finally had the ability to choose the components from LCSC now.
 
-Here's the lapse of today's session: [HDX-LPS-10-D10](https://lapse.hackclub.com/timelapse/uYlhKCgtXfq0)
+So, I exported all the files, compressed the gerbers into a ZIP, and added them to the JLCPCB cart.
 
-**Total time spent: 5h 00m**
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/ad4383f7-5094-4291-8ff1-273b61887368" />
+
+Here's the lapse of today's session: [HDX-LPS-11-D11](https://lapse.hackclub.com/timelapse/gDpOYwnjxuou)
+
+**Total time spent: 3h 05m**
 
 ---
-
