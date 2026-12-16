@@ -358,7 +358,11 @@ With this, I imported the changes into the PCB:
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/19faa828-c117-4f4e-8b67-3fa2dcd9ca3e" />
 
-changed board dimensions to 51x25
+I made a few decisions for the PCB layout:
+
+1. Changed board dimensions from 51.5 mm by 21 mm to 51 mm by 25 mmm.
+2. Changed the PCB from 2 layers to 4 layers because of so many components.
+3. I arranged the components like this:
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/7a861ae4-6203-4992-ba19-4c7cac106e6e" />
 
@@ -368,9 +372,22 @@ Here's the lapse of today's session: [HDX-LPS-9-D9](https://lapse.hackclub.com/t
 
 ---
 
-# Day 10 — 15.12.2026: 
+# Day 10 — 15.12.2026: Comfirming Component Positions & Routing PCB
+
+To make sure that I route and place things sensibly, I relied on [this](https://documentation.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/pcb-layout-design.html?title=ESP32-C3%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97#general-principles-of-pcb-layout-for-the-chip) guide. 
+
+It is recommended to use a four-layer PCB design:
+
+* Layer 1 (TOP): Signal traces and components.
+* Layer 2 (GND): No signal traces here to ensure a complete GND plane.
+* Layer 3 (POWER): GND plane should be applied to better isolate the RF and crystal. Route power traces and a few signal traces on this layer, provided that there is a complete GND plane under the RF and crystal.
+* Layer 4 (BOTTOM): Route a few signal traces here. It is not recommended to place any components on this layer.
+
+I changed the arrangement to optimise the traces.
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/6ae41476-dfbc-43c6-933e-7c646416f67d" />
+
+Once the arrangement was mostly confirmed, I also placed the capacitors and resistors.
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/d0d84766-5a62-4de0-a812-7425cdde9a4f" />
 
@@ -378,12 +395,33 @@ Routed everything except the grounds.
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/2be1769c-c1b7-44a6-93a7-351ecddfa18b" />
 
-cleared all errors.
+Applied copper pours and cleared all errors.
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/4ae9d983-9a49-4677-bb07-1f7872fb67dc" />
 
-Here's the lapse of today's session: [HDX-LPS-10-D10]()
+Here's the lapse of today's session: [HDX-LPS-10-D10](https://lapse.hackclub.com/timelapse/uYlhKCgtXfq0)
 
 **Total time spent: 5h 00m**
 
 ---
+
+# Day 11 — 16.12.2026: Completing Routing & Adding Components to Cart
+
+PCB was completely routed and free from all violations. But the differential pairs varied greatly in length. So, I unrouted some capacitors and the W25Q16JVZPIQ TR and then repositioned compoents, making sure that the differential pairs do not vary in length. With this,
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/3146bab9-2fa2-4298-9d9e-eec1e1dd8a1a" />
+
+I also fixed the position of the Silkscreen text on both sides of the PCB. I also rearranged some components so that the text isn't hidden. But there was no space for the Hack Club flag, so I had to delete it.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/f45a0f68-d747-4fbb-8ad1-456e7705c1a7" />
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/cf4965db-8de1-4712-861f-b2c5364ea46f" />
+
+I finally had the ability to choose the components from LCSC now.
+
+Here's the lapse of today's session: [HDX-LPS-10-D10](https://lapse.hackclub.com/timelapse/uYlhKCgtXfq0)
+
+**Total time spent: 5h 00m**
+
+---
+
