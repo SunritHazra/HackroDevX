@@ -425,6 +425,8 @@ So, I exported all the files, compressed the gerbers into a ZIP, and added them 
 
 Here's the lapse of today's session: [HDX-LPS-11-D11](https://lapse.hackclub.com/timelapse/gDpOYwnjxuou)
 
+---
+
 **Total time spent: 3h 05m**
 
 ---
