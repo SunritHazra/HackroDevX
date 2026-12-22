@@ -449,7 +449,7 @@ Here's the lapse of today's session: [HDX-LPS-11-D11](https://lapse.hackclub.com
 
 # Day 12 — 22.12.2026: 
 
-In the last session, I had assigned the LCSC part to 8 components. I did the rest, leaving the Connector Pins.
+In the last session, I had assigned the LCSC part to 8 components. I did the rest today.
 
 | No. | Quantity | Comment               | Designator                                   | Footprint                                                   | Value      | Manufacturer Part     | Manufacturer        | Supplier Part | Supplier |
 |-----|----------|-----------------------|----------------------------------------------|-------------------------------------------------------------|------------|-----------------------|---------------------|---------------|----------|
@@ -459,9 +459,9 @@ In the last session, I had assigned the LCSC part to 8 components. I did the res
 | 4   | 2        | 33pF                  | C15,C16                                      | Capacitor_SMD:C_0402_1005Metric                             | 33pF       | 0402CG330J500NT       | FH(风华)              | C1562         | LCSC     |
 | 5   | 2        | 22uF                  | C19,C21                                      | Capacitor_SMD:C_0603_1608Metric                             | 22uF       | CL10A226MQ8NRNC       | SAMSUNG(三星)         | C59461        | LCSC     |
 | 6   | 1        | 19-217/BHC-ZL1M2RY/3T | D1                                           | LED_SMD:LED_0603_1608Metric                                 |            | 19-217/BHC-ZL1M2RY/3T | EVERLIGHT(亿光)       | C72041        | LCSC     |
-| 7   | 1        | KT-0603R              | D2                                           | LED_SMD:LED_0603_1608Metric                                 |            | KT-0603R              | KENTO               | C2286         | LCSC     |
-| 8   | 1        | TYPE-C-31-M-12        | J1                                           | Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12           |            | TYPE-C-31-M-12        | 韩国韩荣                | C165948       | LCSC     |
-| 9   | 2        | Conn_01x20            | J2,J3                                        | Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical  | Conn_01x20 |                       |                     |               |          |
+| 7   | 1        | KT-0603R              | D2                                           | LED_SMD:LED_0603_1608Metric                                 |            | KT-0603R              | KENTO                 | C2286         | LCSC     |
+| 8   | 1        | TYPE-C-31-M-12        | J1                                           | Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12           |            | TYPE-C-31-M-12        | 韩国韩荣               | C165948       | LCSC     |
+| 9   | 2        | Conn_01x20            | J2,J3                                        | Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical  | Conn_01x20 |                       |                       |               |          |
 | 10  | 1        | Conn_01x03            | J4                                           | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical  | Conn_01x03 |                       |                     |               |          |
 | 11  | 1        | 3.9uH                 | L1                                           | Inductor_SMD:L_Taiyo-Yuden_NR-40xx_HandSoldering            | 3.9uH      | ANR4030T3R9M          | APV(爱普微)            | C6808101      | LCSC     |
 | 12  | 2        | 5.1kΩ                 | R1,R2                                        | Resistor_SMD:R_0402_1005Metric                              | 5.1kΩ      | 0402WGF5101TCE        | UNI-ROYAL(厚声)       | C25905        | LCSC     |
@@ -485,10 +485,46 @@ This is how the PCB looks with the components:
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/4c0db751-31c2-4e5f-9929-c9c6fde45dc5" />
 
+I added the BOM to the LCSC cart. I had to change the D1 LCSC Supplier part to C2986058. I also added [C49257](https://www.lcsc.com/product-detail/C49257.html) for J1, and [C5156618](https://www.lcsc.com/product-detail/C5156618.html) for J2 and J3.
 
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/bc0b5664-e93f-47ed-ae12-53bd83fc99f3" />
+
+I chose Singapore Post for shipping because it was the cheapest option. This is how the final cart looks: 
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/61a9cc16-f3ab-4435-be42-c8e69c95d4c0" />
+
+This is the final BOM with all the parts:
+
+| No. | Quantity | Comment               | Designator                                   | Footprint                                                   | Value  | Manufacturer Part     | Manufacturer        | Supplier Part | Supplier | LCSC Price | Category                                                         |
+|-----|----------|-----------------------|----------------------------------------------|-------------------------------------------------------------|--------|-----------------------|---------------------|---------------|----------|------------|------------------------------------------------------------------|
+| 1   | 3        | 1uF                   | C1,C4,C18                                    | Capacitor_SMD:C_0402_1005Metric                             | 1uF    | CL05A105KA5NQNC       | SAMSUNG(三星)         | C52923        | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 2   | 13       | 100nF                 | C2,C3,C5,C6,C7,C8,C9,C10,C11,C12,C13,C20,C22 | Capacitor_SMD:C_0402_1005Metric                             | 100nF  | CL05B104KO5NNNC       | SAMSUNG(三星)         | C1525         | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 3   | 3        | 10uF                  | C14,C17,C23                                  | Capacitor_SMD:C_0603_1608Metric                             | 10uF   | CC0603MRX5R7BB106     | YAGEO(国巨)           | C109457       | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 4   | 2        | 33pF                  | C15,C16                                      | Capacitor_SMD:C_0402_1005Metric                             | 33pF   | 0402CG330J500NT       | FH(风华)              | C1562         | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 5   | 2        | 22uF                  | C19,C21                                      | Capacitor_SMD:C_0603_1608Metric                             | 22uF   | CL10A226MQ8NRNC       | SAMSUNG(三星)         | C59461        | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 6   | 1        | 19-217/BHC-ZL1M2RY/3T | D1                                           | LED_SMD:LED_0603_1608Metric                                 |        | 19-217/BHC-ZL1M2RY/3T | EVERLIGHT(亿光)       | C72041        | LCSC     |            | Optoelectronics:LED Indication - Discrete                        |
+| 7   | 1        | KT-0603R              | D2                                           | LED_SMD:LED_0603_1608Metric                                 |        | KT-0603R              | KENTO               | C2286         | LCSC     |            | Optoelectronics:LED Indication - Discrete                        |
+| 8   | 1        | TYPE-C-31-M-12        | J1                                           | Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12           |        | TYPE-C-31-M-12        | 韩国韩荣                | C165948       | LCSC     |            | Connectors:USB Connectors                                        |
+| 9   | 2        | 2.54-1*20             | J2,J3                                        | Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical  |        | 2.54-1*20             | ZHOURI(洲日)          | C5156618      | LCSC     |            | Connectors:Pin Headers                                           |
+| 10  | 1        | 2.54-1*3P针            | J4                                           | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical  |        | 2.54-1*3P针            | BOOMELE(博穆精密)       | C49257        | LCSC     |            | Connectors:Pin Headers                                           |
+| 11  | 1        | 3.9uH                 | L1                                           | Inductor_SMD:L_Taiyo-Yuden_NR-40xx_HandSoldering            | 3.9uH  | ANR4030T3R9M          | APV(爱普微)            | C6808101      | LCSC     |            | Inductors, Coils, Chokes:Power Inductors                         |
+| 12  | 2        | 5.1kΩ                 | R1,R2                                        | Resistor_SMD:R_0402_1005Metric                              | 5.1kΩ  | 0402WGF5101TCE        | UNI-ROYAL(厚声)       | C25905        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 13  | 3        | 1kΩ                   | R3,R6,R13                                    | Resistor_SMD:R_0402_1005Metric                              | 1kΩ    | 0402WGF1001TCE        | UNI-ROYAL(厚声)       | C11702        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 14  | 2        | 27Ω                   | R4,R5                                        | Resistor_SMD:R_0402_1005Metric                              | 27Ω    | 0402WGF270JTCE        | UNI-ROYAL(厚声)       | C25100        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 15  | 7        | 10kΩ                  | R7,R9,R10,R11,R12,R14,R15                    | Resistor_SMD:R_0402_1005Metric                              | 10kΩ   | 0402WGF1002TCE        | UNI-ROYAL(厚声)       | C25744        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 16  | 1        | 470Ω                  | R8                                           | Resistor_SMD:R_0402_1005Metric                              | 470Ω   | 0402WGF4700TCE        | UNI-ROYAL(厚声)       | C25117        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 17  | 3        | SKRKAHE020            | SW1,SW2,SW3                                  | Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK                 |        | SKRKAHE020            | ALPSALPINE(阿尔卑斯阿尔派) | C202388       | LCSC     |            | Switches:Tactile Switches                                        |
+| 18  | 1        | RP2040                | U1                                           | Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm         |        | RP2040                | Raspberry Pi(树莓派)   | C2040         | LCSC     |            | Embedded Processors & Controllers:Microcontrollers (MCU/MPU/SOC) |
+| 19  | 1        | AP63203WU-7           | U2                                           | Package_TO_SOT_SMD:TSOT-23-6                                |        | AP63203WU-7           | DIODES(美台)          | C780769       | LCSC     |            | Power Management (PMIC):DC-DC Converters                         |
+| 20  | 1        | W25Q16JVZPIQ          | U3                                           | Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm     |        | W25Q16JVZPIQ          | Winbond(华邦)         | C2456208      | LCSC     |            | Memory:NOR FLASH                                                 |
+| 21  | 1        | 2.4GHz                | U4                                           | ESP32-C3-MINI-1_HandSoldering:ESP32-C3-MINI-1_HandSoldering | 2.4GHz | ESP32-C3-MINI-1-H4X   | ESPRESSIF(乐鑫)       | C41349510     | LCSC     |            | IoT/Communication Modules:WiFi Modules                           |
+| 22  | 1        | USBLC6-2SC6           | U5                                           | Package_TO_SOT_SMD:SOT-23-6                                 |        | USBLC6-2SC6           | TECH PUBLIC(台舟)     | C2827654      | LCSC     |            | Circuit Protection:ESD and Surge Protection (TVS/ESD)            |
+| 23  | 1        | 12MHz                 | Y1                                           | Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm                     | 12MHz  | X322512MSB4SI         | YXC(扬兴晶振)           | C9002         | LCSC     |            | Crystals, Oscillators, Resonators:Crystals                       |
+
+Saved the full BOM, LCSC BOM, and PCB renders.
 
 Here's the lapse of today's session: [HDX-LPS-12-D12]()
 
-**Total time spent: 0h 00m**
+**Total time spent: 3h 30m**
 
 ---
