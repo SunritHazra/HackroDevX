@@ -5,9 +5,8 @@ Author: Sunrit Hazra
 Description: A development board (devboard) based on the Raspberry Pi RP2040 SoC with USB-C connectivity.
 Created on: 06-30-2026  
 Started on: 27-06-2026
-Updated on: 16-12-2026
-Designing Progress (%): 90%
-Building Progress (%): 0%
+Updated on: 22-12-2026
+Design Progress (%): 90%
 PC (Laptop) Used: ASUS Vivobook 15 X540UAR
 Credits: Forge YSWS — Hack Club (USA)
 
@@ -423,10 +422,73 @@ So, I exported all the files, compressed the gerbers into a ZIP, and added them 
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/ad4383f7-5094-4291-8ff1-273b61887368" />
 
+But when it came to component selection, I decided to hand-solder all the parts, or it would be really expensive to order it as a PCBA from JLCPCB. I uploaded the BOM and POS files and soon realised that I was going to struggle with component selection. I manually started selecting the components in the cart. But then I decided to use Device Standardization in EasyEDA Pro because it is much easier to order components from there.
+
+<img width="1365" height="734" alt="image" src="https://github.com/user-attachments/assets/293841c9-f482-41da-8f74-4b49e4f8ca6e" />
+
+So, one by one, I began choosing components in EasyEDA Pro. I chose 8 of the 23 different sorts:
+
+| No. | Quantity | Comment               | Designator                                   | Footprint                                         | Value | Manufacturer Part     | Manufacturer  | Supplier Part | Supplier |
+|-----|----------|-----------------------|----------------------------------------------|---------------------------------------------------|-------|-----------------------|---------------|---------------|----------|
+| 1   | 3        | 1uF                   | C1,C4,C18                                    | Capacitor_SMD:C_0402_1005Metric                   | 1uF   | CL05A105KA5NQNC       | SAMSUNG(三星)   | C52923        | LCSC     |
+| 2   | 13       | 100nF                 | C2,C3,C5,C6,C7,C8,C9,C10,C11,C12,C13,C20,C22 | Capacitor_SMD:C_0402_1005Metric                   | 100nF | CL05B104KO5NNNC       | SAMSUNG(三星)   | C1525         | LCSC     |
+| 3   | 3        | 10uF                  | C14,C17,C23                                  | Capacitor_SMD:C_0603_1608Metric                   | 10uF  | CC0603MRX5R7BB106     | YAGEO(国巨)     | C109457       | LCSC     |
+| 4   | 2        | 33pF                  | C15,C16                                      | Capacitor_SMD:C_0402_1005Metric                   | 33pF  | 0402CG330J500NT       | FH(风华)        | C1562         | LCSC     |
+| 5   | 2        | 22uF                  | C19,C21                                      | Capacitor_SMD:C_0603_1608Metric                   | 22uF  | CL10A226MQ8NRNC       | SAMSUNG(三星)   | C59461        | LCSC     |
+| 6   | 1        | 19-217/BHC-ZL1M2RY/3T | D1                                           | LED_SMD:LED_0603_1608Metric                       |       | 19-217/BHC-ZL1M2RY/3T | EVERLIGHT(亿光) | C72041        | LCSC     |
+| 7   | 1        | KT-0603R              | D2                                           | LED_SMD:LED_0603_1608Metric                       |       | KT-0603R              | KENTO           | C2286         | LCSC     |
+| 8   | 1        | TYPE-C-31-M-12        | J1                                           | Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12 |       | TYPE-C-31-M-12        | 韩国韩荣         | C165948       | LCSC     |
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/b7ad4020-5096-4aaf-8e3a-1cf8ba5355bb" />
+
 Here's the lapse of today's session: [HDX-LPS-11-D11](https://lapse.hackclub.com/timelapse/gDpOYwnjxuou)
+
+**Total time spent: 3h 05m**
 
 ---
 
-**Total time spent: 3h 05m**
+# Day 12 — 22.12.2026: 
+
+In the last session, I had assigned the LCSC part to 8 components. I did the rest, leaving the Connector Pins.
+
+| No. | Quantity | Comment               | Designator                                   | Footprint                                                   | Value      | Manufacturer Part     | Manufacturer        | Supplier Part | Supplier |
+|-----|----------|-----------------------|----------------------------------------------|-------------------------------------------------------------|------------|-----------------------|---------------------|---------------|----------|
+| 1   | 3        | 1uF                   | C1,C4,C18                                    | Capacitor_SMD:C_0402_1005Metric                             | 1uF        | CL05A105KA5NQNC       | SAMSUNG(三星)         | C52923        | LCSC     |
+| 2   | 13       | 100nF                 | C2,C3,C5,C6,C7,C8,C9,C10,C11,C12,C13,C20,C22 | Capacitor_SMD:C_0402_1005Metric                             | 100nF      | CL05B104KO5NNNC       | SAMSUNG(三星)         | C1525         | LCSC     |
+| 3   | 3        | 10uF                  | C14,C17,C23                                  | Capacitor_SMD:C_0603_1608Metric                             | 10uF       | CC0603MRX5R7BB106     | YAGEO(国巨)           | C109457       | LCSC     |
+| 4   | 2        | 33pF                  | C15,C16                                      | Capacitor_SMD:C_0402_1005Metric                             | 33pF       | 0402CG330J500NT       | FH(风华)              | C1562         | LCSC     |
+| 5   | 2        | 22uF                  | C19,C21                                      | Capacitor_SMD:C_0603_1608Metric                             | 22uF       | CL10A226MQ8NRNC       | SAMSUNG(三星)         | C59461        | LCSC     |
+| 6   | 1        | 19-217/BHC-ZL1M2RY/3T | D1                                           | LED_SMD:LED_0603_1608Metric                                 |            | 19-217/BHC-ZL1M2RY/3T | EVERLIGHT(亿光)       | C72041        | LCSC     |
+| 7   | 1        | KT-0603R              | D2                                           | LED_SMD:LED_0603_1608Metric                                 |            | KT-0603R              | KENTO               | C2286         | LCSC     |
+| 8   | 1        | TYPE-C-31-M-12        | J1                                           | Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12           |            | TYPE-C-31-M-12        | 韩国韩荣                | C165948       | LCSC     |
+| 9   | 2        | Conn_01x20            | J2,J3                                        | Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical  | Conn_01x20 |                       |                     |               |          |
+| 10  | 1        | Conn_01x03            | J4                                           | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical  | Conn_01x03 |                       |                     |               |          |
+| 11  | 1        | 3.9uH                 | L1                                           | Inductor_SMD:L_Taiyo-Yuden_NR-40xx_HandSoldering            | 3.9uH      | ANR4030T3R9M          | APV(爱普微)            | C6808101      | LCSC     |
+| 12  | 2        | 5.1kΩ                 | R1,R2                                        | Resistor_SMD:R_0402_1005Metric                              | 5.1kΩ      | 0402WGF5101TCE        | UNI-ROYAL(厚声)       | C25905        | LCSC     |
+| 13  | 3        | 1kΩ                   | R3,R6,R13                                    | Resistor_SMD:R_0402_1005Metric                              | 1kΩ        | 0402WGF1001TCE        | UNI-ROYAL(厚声)       | C11702        | LCSC     |
+| 14  | 2        | 27Ω                   | R4,R5                                        | Resistor_SMD:R_0402_1005Metric                              | 27Ω        | 0402WGF270JTCE        | UNI-ROYAL(厚声)       | C25100        | LCSC     |
+| 15  | 7        | 10kΩ                  | R7,R9,R10,R11,R12,R14,R15                    | Resistor_SMD:R_0402_1005Metric                              | 10kΩ       | 0402WGF1002TCE        | UNI-ROYAL(厚声)       | C25744        | LCSC     |
+| 16  | 1        | 470Ω                  | R8                                           | Resistor_SMD:R_0402_1005Metric                              | 470Ω       | 0402WGF4700TCE        | UNI-ROYAL(厚声)       | C25117        | LCSC     |
+| 17  | 3        | SKRKAHE020            | SW1,SW2,SW3                                  | Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK                 |            | SKRKAHE020            | ALPSALPINE(阿尔卑斯阿尔派) | C202388       | LCSC     |
+| 18  | 1        | RP2040                | U1                                           | Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm         |            | RP2040                | Raspberry Pi(树莓派)   | C2040         | LCSC     |
+| 19  | 1        | AP63203WU-7           | U2                                           | Package_TO_SOT_SMD:TSOT-23-6                                |            | AP63203WU-7           | DIODES(美台)          | C780769       | LCSC     |
+| 20  | 1        | W25Q16JVZPIQ          | U3                                           | Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm     |            | W25Q16JVZPIQ          | Winbond(华邦)         | C2456208      | LCSC     |
+| 21  | 1        | ESP32-C3-MINI-1-N4    | U4                                           | ESP32-C3-MINI-1_HandSoldering:ESP32-C3-MINI-1_HandSoldering |            | ESP32-C3-MINI-1-N4    | ESPRESSIF(乐鑫)       | C2838502      | LCSC     |
+| 22  | 1        | USBLC6-2SC6           | U5                                           | Package_TO_SOT_SMD:SOT-23-6                                 |            | USBLC6-2SC6           | TECH PUBLIC(台舟)     | C2827654      | LCSC     |
+| 23  | 1        | 12MHz                 | Y1                                           | Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm                     | 12MHz      | X322512MSB4SI         | YXC(扬兴晶振)           | C9002         | LCSC     |
+
+This is how the Device Standardization looks:
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/2f42a713-554e-49c2-9025-eed6aee5874d" />
+
+This is how the PCB looks with the components:
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/4c0db751-31c2-4e5f-9929-c9c6fde45dc5" />
+
+
+
+Here's the lapse of today's session: [HDX-LPS-12-D12]()
+
+**Total time spent: 0h 00m**
 
 ---
