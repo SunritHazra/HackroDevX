@@ -1,5 +1,4 @@
 ---
-
 Title: HackroDevX
 Author: Sunrit Hazra  
 Description: A development board (devboard) based on the Raspberry Pi RP2040 SoC with USB-C connectivity.
@@ -9,7 +8,6 @@ Updated on: 22-12-2026
 Design Progress (%): 100%
 PC (Laptop) Used: ASUS Vivobook 15 X540UAR
 Credits: Forge YSWS — Hack Club (USA)
-
 ---
 
 # Day 1 — 27.06.2026: Drawing the Schematic, Assigning Footprints & Placing Components
