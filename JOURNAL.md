@@ -5,7 +5,7 @@ Author: Sunrit Hazra
 Description: A development board (devboard) based on the Raspberry Pi RP2040 SoC with USB-C connectivity.
 Created on: 06-30-2026  
 Started on: 27-06-2026
-Updated on: 22-12-2026
+Updated on: 28-12-2026
 Design Progress (%): 100%
 PC (Laptop) Used: ASUS Vivobook 15 X540UAR
 Credits: Forge YSWS — Hack Club (USA)
