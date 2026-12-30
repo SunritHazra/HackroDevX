@@ -1,0 +1,24 @@
+﻿Index,LCSC#,MPN,Manufacturer,Package,Customer #,Description,RoHS,Quantity,MOQ,Multiple,Unit Price($),Extended Price($),Product Link
+1,C52923,CL05A105KA5NQNC,Samsung Electro-Mechanics,0402,,1uF ±10% 25V Ceramic Capacitor X5R 0402,yes,100,100,100,0.0043,0.43,https://www.lcsc.com/product-detail/C52923.html
+2,C9002,X322512MSB4SI,YXC Crystal Oscillators,SMD3225-4P,,Crystal 12MHz ±10ppm 20pF SMD3225-4P,yes,5,5,5,0.0945,0.47,https://www.lcsc.com/product-detail/C9002.html
+3,C2827654,USBLC6-2SC6,TECH PUBLIC,SOT-23-6,,12VC Clamp 6A Ipp ESD DIODE SOT-23-6,yes,10,10,10,0.0450,0.45,https://www.lcsc.com/product-detail/C2827654.html
+4,C2456208,W25Q16JVZPIQ,Winbond,WSON-8-EP(5x6),,16Mbit 2.7V~3.6V 133MHz SPI WSON-8-EP(5x6) Memory RoHS,yes,1,1,1,1.9057,1.91,https://www.lcsc.com/product-detail/C2456208.html
+5,C780769,AP63203WU-7,DIODES,TSOT-23-6,,1.1MHz Step-down type Fixed 2A 3.3V TSOT-23-6 Voltage Regulators - DC DC Switching Regulators RoHS,yes,1,1,1,1.3577,1.36,https://www.lcsc.com/product-detail/C780769.html
+6,C2040,RP2040,Raspberry Pi,LQFN-56(7x7),,"ARM Cortex-M0+ 32 Bit 133MHz LQFN-56(7x7) Microcontrollers ",yes,1,1,1,1.0979,1.10,https://www.lcsc.com/product-detail/C2040.html
+7,C202388,SKRKAHE020,ALPSALPINE,"SMD,3.9x2.9mm",,Tactile Switch SPST 2mm 3.9mm x 2.9mm Surface Mount,yes,5,5,5,0.1062,0.53,https://www.lcsc.com/product-detail/C202388.html
+8,C25744,0402WGF1002TCE,UNI-ROYAL,0402,,10kΩ ±1% 62.5mW 0402 Thick Film Resistor,yes,100,100,100,0.0010,0.10,https://www.lcsc.com/product-detail/C25744.html
+9,C25117,0402WGF4700TCE,UNI-ROYAL,0402,,470Ω ±1% 62.5mW 0402 Thick Film Resistor,yes,100,100,100,0.0010,0.10,https://www.lcsc.com/product-detail/C25117.html
+10,C11702,0402WGF1001TCE,UNI-ROYAL,0402,,1kΩ ±1% 62.5mW 0402 Thick Film Resistor,yes,100,100,100,0.0010,0.10,https://www.lcsc.com/product-detail/C11702.html
+11,C25100,0402WGF270JTCE,UNI-ROYAL,0402,,27Ω ±1% 62.5mW 0402 Thick Film Resistor,yes,100,100,100,0.0013,0.13,https://www.lcsc.com/product-detail/C25100.html
+12,C25905,0402WGF5101TCE,UNI-ROYAL,0402,,5.1kΩ ±1% 62.5mW 0402 Thick Film Resistor,yes,100,100,100,0.0008,0.08,https://www.lcsc.com/product-detail/C25905.html
+13,C6808101,ANR4030T3R9M,APV,"SMD,4x4mm",,"2.3A 3.9uH ±20% 3.3A Magnetic Shielded Inductor SMD,4x4mm Fixed Inductors RoHS",yes,10,10,10,0.0437,0.44,https://www.lcsc.com/product-detail/C6808101.html
+14,C59461,CL10A226MQ8NRNC,Samsung Electro-Mechanics,0603,,22uF ±20% 6.3V Ceramic Capacitor X5R 0603,yes,20,20,20,0.0220,0.44,https://www.lcsc.com/product-detail/C59461.html
+15,C165948,TYPE-C-31-M-12,Korean Hroparts Elec,SMD,,USB-C (USB TYPE-C) Receptacle Connector 16 Position Surface Mount,yes,5,5,5,0.1737,0.87,https://www.lcsc.com/product-detail/C165948.html
+16,C109457,CC0603MRX5R7BB106,YAGEO,0603,,10uF ±20% 16V Ceramic Capacitor X5R 0603,yes,5,5,5,0.1858,0.93,https://www.lcsc.com/product-detail/C109457.html
+17,C2286,KT-0603R,Hubei KENTO Elec,0603,,Red 645nm LED Indication - Discrete 2.4V 0603,yes,100,100,100,0.0077,0.77,https://www.lcsc.com/product-detail/C2286.html
+18,C1562,0402CG330J500NT,FH,0402,,33pF ±5% 50V Ceramic Capacitor C0G 0402,yes,100,100,100,0.0016,0.16,https://www.lcsc.com/product-detail/C1562.html
+19,C1525,CL05B104KO5NNNC,Samsung Electro-Mechanics,0402,,100nF ±10% 16V Ceramic Capacitor X7R 0402,yes,100,100,100,0.0022,0.22,https://www.lcsc.com/product-detail/C1525.html
+20,C2986058,19-217/BHC-ZL1M2RY/6T,EVERLIGHT,0603,,Blue 468nm LED Indication - Discrete 3.1V 0603,yes,50,50,50,0.0169,0.85,https://www.lcsc.com/product-detail/C2986058.html
+21,C5156618,2.54-1*20,ZHOURI,"Through Hole,P=2.54mm",,Pin Header 20 Position 2.54mm Pitch Single Row,yes,10,5,5,0.0966,0.97,https://www.lcsc.com/product-detail/C5156618.html
+22,C49257,2.54-1*3P,BOOMELE(Boom Precision Elec),"Through Hole,P=2.54mm",,Pin Header 3 Position 2.54mm Pitch Single Row Through Hole -40℃~+105℃,yes,20,20,20,0.0292,0.58,https://www.lcsc.com/product-detail/C49257.html
+23,C41349510,ESP32-C3-MINI-1-H4X,ESPRESSIF,"SMD,16.6x13.2mm",,"2.4GHz ESP32-C3FH4 On-board PCB Antenna -104dBm SMD,16.6x13.2mm RF Transceiver Modules and Modems RoHS",yes,1,1,1,3.1405,3.14,https://www.lcsc.com/product-detail/C41349510.html
