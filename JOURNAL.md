@@ -14,11 +14,11 @@ Credits: Forge YSWS — Hack Club (USA)
 
 # Day 1 — 27.06.2026: Drawing the Schematic, Assigning Footprints & Placing Components
 
-For the development board I have followed the Starter Project Guide from Hack Club Stasis. Before I started, I was thinking about what I can name my project. I guessed I could name it "HackroDevX"
+For the development board, I have followed the Starter Project Guide from Hack Club Stasis. Before I started, I was thinking about what I can name my project. I guessed I could name it "HackroDevX"
 
 In this naming system, there are three parts:
 
-* The first phrase is a either a random word or "Hackro".
+* The first phrase is either a random word or "Hackro".
 * The second phrase is a short phrase taken out of the thing's real name like "Dev", "Pad", or "Split".
 * The third part is just a letter like "X" or somtehing else.
 
@@ -521,9 +521,7 @@ This is the final BOM with all the parts:
 | 22  | 1        | USBLC6-2SC6           | U5                                           | Package_TO_SOT_SMD:SOT-23-6                                 |        | USBLC6-2SC6           | TECH PUBLIC(台舟)     | C2827654      | LCSC     |            | Circuit Protection:ESD and Surge Protection (TVS/ESD)            |
 | 23  | 1        | 12MHz                 | Y1                                           | Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm                     | 12MHz  | X322512MSB4SI         | YXC(扬兴晶振)           | C9002         | LCSC     |            | Crystals, Oscillators, Resonators:Crystals                       |
 
-Saved the full BOM, LCSC BOM, and PCB renders.
-
-I also started rewriting the README.md.
+Started saving the full BOM, LCSC BOM, and PCB renders and started rewriting the README.md.
 
 Here's the lapse of today's session: [HDX-LPS-12-D12](https://lapse.hackclub.com/timelapse/e7AA5IgcOl8N)
 
@@ -531,12 +529,26 @@ Here's the lapse of today's session: [HDX-LPS-12-D12](https://lapse.hackclub.com
 
 ---
 
-# Day 13 — 30.12.2026: 
+# Day 13 — 30.12.2026: Updating the README & Submitting the Project
 
+The README was old, and it was referenced for the older devboard, which was a direct copy of the [Custom Devboard](https://blueprint.hackclub.com/starter-projects/devboard) guide. So, after I made significant changes, I had to update the README. I started updating the README on the last day, but today I completed it.
 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/91322942-0a29-4961-9651-559fadcc832c" />
+
+Alongside this, I also added the renders and JLCPCB/LCSC cart images. I pushed all local files to GitHub.
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/dee461b7-1f89-43d6-9fe6-68c8bd5705b3" />
+
+I tried my best to remove any AI-generated text from the README.
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fe56886d-7247-4092-b80f-1df68e65d216" />
+
+Lastly, I submitted the project to Forge.
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9b5bdd36-526b-47f5-9748-b061ee9c9f5f" />
 
 Here's the lapse of today's session: [HDX-LPS-13-D13]()
 
-**Total time spent: 0h 00m**
+**Total time spent: 1h 45m**
 
 ---
