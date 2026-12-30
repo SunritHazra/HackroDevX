@@ -1,10 +1,10 @@
 # HackroDevX
 
-An open-source development board based on the Raspberry Pi RP2040 SoC, with an ESP32-C3-MINI-1-H4X 2.4 GHz Wi-Fi and Bluetooth 5 module and USB-C connectivity. Built initially following Hack Club's ["Custom Devboard"](https://blueprint.hackclub.com/starter-projects/devboard) starter project guide, this project was added with several new features like circuit protection, LED indication, and WiFi/Bluetooth. The schematic was drawn, the PCB was routed, footprints were selected in KiCad. The components for the footprints were added using Device Standardization of EasyEDA Pro.
+An open-source development board based on the Raspberry Pi RP2040 SoC, with an ESP32-C3-MINI-1-H4X 2.4 GHz Wi-Fi and Bluetooth 5 module and USB-C connectivity. Built initially following Hack Club's ["Custom Devboard"](https://blueprint.hackclub.com/starter-projects/devboard) starter project guide, this project added several new features, including circuit protection, LED indication, and WiFi/Bluetooth. The schematic was drawn, the PCB was routed, and footprints were selected in KiCad. The components for the footprints were added using Device Standardization of EasyEDA Pro.
 
 > Full day-by-day design log, decisions, and mistakes: [JOURNAL.md](https://github.com/SunritHazra/HackroDevX/blob/main/JOURNAL.md)
 
-**On the name:** Follows the author's personal naming convention for electronics projects — "Hackro" as the base word, a short form of the project's defining trait ("Dev", for devboard), and a single trailing letter — giving **HackroDevX**.
+**On the name:** It follows my personal naming convention: "Hackro" as the base word, a short form of the project's defining trait ("Dev" for devboard), and a single trailing letter, resulting in **HackroDevX**.
 
 ---
 
