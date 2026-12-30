@@ -547,7 +547,7 @@ Lastly, I submitted the project to Forge.
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9b5bdd36-526b-47f5-9748-b061ee9c9f5f" />
 
-Here's the lapse of today's session: [HDX-LPS-13-D13]()
+Here's the lapse of today's session: [HDX-LPS-13-D13](https://lapse.hackclub.com/timelapse/3IBlZjetGkDp)
 
 **Total time spent: 1h 45m**
 
