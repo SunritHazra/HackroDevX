@@ -30,47 +30,47 @@ An open-source development board based on the Raspberry Pi RP2040 SoC, with an E
 
 ![Schematic](Gallery/Schematic.png)
 
-1. **Power Supply, ESD Protection & Regulation**
-* **USB-C Input (`J1`):** A 16-pin USB Type-C receptacle (`TYPE-C-31-M-12`) delivers 5V `VBUS` power and USB 2.0 data. Dual `5.1kΩ` pull-down resistors (`R1`, `R2`) on the `CC1` and `CC2` lines configure the board as a standard USB sink.
-* **USB ESD Protection (`U5`):** A `USBLC6-2SC6` TVS diode array protects `VBUS`, `USB_D+`, and `USB_D-` against electrostatic discharge transients.
-* **3.3V Step-Down Regulation (`U2`):** An `AP63203WU-7` synchronous buck converter steps 5V `VBUS` down to a regulated `3.3V` rail capable of handling the peak current draws of both microcontrollers and Wi-Fi transmissions.
-* **Input & Output Filtering:** Filtered by `10uF` (`C14`, `C17`, `C23`) and `22uF` (`C19`, `C21`) bulk MLCCs alongside a `3.9uH` shielded power inductor (`L1`, `ANR4030T3R9M`) and bootstrap/compensation passives.
-* **Core & Pin Decoupling:** Distributed `100nF` (`C2`, `C3`, `C5`–`C13`, `C20`, `C22`) and `1uF` (`C1`, `C4`, `C18`) ceramic capacitors are placed close to all `IOVDD`, `DVDD`, `USB_VDD`, `ADC_AVDD`, and `3V3` supply pins to suppress high-frequency switching noise.
+The schematic is based on the RP2040 reference design. It includes an ESP32-C3 module for connectivity and a few other changes.
 
-2. **Primary MCU & Clock Circuitry (RP2040)**
-* **Microcontroller (`U1`):** Raspberry Pi `RP2040` dual-core ARM Cortex-M0+ MCU (`QFN-56`).
-* **USB Series Termination:** `27Ω` inline damping resistors (`R4`, `R5`) match impedance on the differential `USB_D+` and `USB_D-` lines.
-* **Crystal Oscillator (`Y1`):** A `12MHz` SMD crystal (`X322512MSB4SI`) paired with dual `33pF` load capacitors (`C15`, `C16`) provides a stable reference clock for the internal PLLs.
+**Decoupling:** The RP2040 uses 100nF decoupling capacitors at each of its power pins. There are also 1uF capacitors for filtering. The 1.1V and 3.3V power rails each have capacitors. The 3.3V supply comes from USB VBUS, using a *AP63203WU-7 buck converter*. This replaces the LDO used in the design. The buck converter uses a 3.9uH inductor, 10uF input capacitance and 22uF output capacitance. There is also 100nF filtering added. This setup gives the board a power supply for the added ESP32 module.
 
-3. **Wireless Co-Processor (ESP32-C3-MINI-1)**
-* **Wireless Module (`U4`):** An `ESP32-C3-MINI-1-H4X` module provides 2.4 GHz Wi-Fi and Bluetooth LE connectivity, communicating with the RP2040 over a crossed UART interface.
-* **Boot Strapping & Reset Control:** `10kΩ` pull-up resistors (`R7`, `R9`–`R12`, `R14`, `R15`) stabilize the `EN` line, strapping pins (`GPIO2`, `GPIO8`, `GPIO9`), and reset nets for reliable boot modes.
+**USB-C & circuit protection:** A USB-C receptacle is used. The SHIELD and GND lines are connected to ground. CC1 and CC2 are pulled down with 5.1KΩ resistors to detect USB-C power sinks. The D+ and D− lines are routed through 27Ω resistors into the RP2040s USB_DP and USB_DM pins. A **USBLC6-2SC6 ESD protection IC** is added on the USB data lines to guard against discharge. VBUS powers the buck converter, which steps down 5V to 3.3V for the board.
 
-4. **Non-Volatile Memory & User Controls**
-* **QSPI Flash (`U3`):** A `16Mbit` (2MB) `W25Q16JVZPIQ` NOR flash chip (`USON-8`) interfaces with the RP2040 via dedicated QSPI pins (`QSPI_SS`, `QSPI_SCLK`, `QSPI_SD0`–`QSPI_SD3`).
-* **Switches (`SW1`, `SW2`, `SW3`):** Three `SKRKAHE020` tactile pushbuttons handle RP2040 `BOOTSEL` (pulling `QSPI_SS` low through `1kΩ` series resistor `R3`), RP2040 `RUN` reset, and ESP32-C3 reset/boot control (`R6`, `R13`).
-* **Status Indicators (`D1`, `D2`):** Two `0603` SMD LEDs (`19-217/BHC-ZL1M2RY/3T` blue and `KT-0603R` red) with current-limiting resistors (`R8` `470Ω`, plus `1kΩ` series limiting) indicate power and programmable status.
+**Crystal oscillator:** A 12MHz crystal (Y1) is used with two 33pF load capacitors connected to its clock pins. Pins 2 and 4 are tied to ground. The capacitor values were changed from the guide’s 15pF to match the crystal selected. A 1KΩ resistor is connected to XOUT.
 
-5. **I/O Breakout & Debug Interfaces**
-* **Main GPIO Headers (`J2`, `J3`):** Two `1x20` `2.54mm`-pitch vertical headers expose `VBUS`, `VSYS`, `3V3`, `GND`, ADC channels, and digital GPIOs from both controllers.
-* **SWD Debug Header (`J4`):** A dedicated `1x03` `2.54mm` header breaks out `SWCLK`, `GND`, and `SWDIO` for hardware debugging and flashing.
+**QSPI flash:** Since the RP2040 does not have onboard flash, a **W25Q16JVZPIQ 16Mbit QSPI flash IC** is connected using labels that match the RP2040’s QSPI pins. There is a 100nF decoupling capacitor on VCC. A 10KΩ pull-up resistor is connected to the chip-select (CS) line. A BOOTSEL push button is tied to the flash chip’s chip- line. This allows the RP2040 to enter BOOTSEL or mass-storage mode when the button is pressed at power-on.
+
+**ESP32-C3 & wireless connectivity:** An **ESP32-C3-MINI-1-H4X** module has been added for 2.4GHz WiFi and Bluetooth 5. It communicates with the RP2040 via GPIO connections. Each signal has its label. The EN pin has a 10KΩ pull-up resistor and a push button for reset. GPIO9 is connected to another push button for boot control. Additional 10KΩ pull-ups are used on GPIO pins. The antenna is placed at the bottom of the PCB. A dedicated antenna area is kept free of copper and other components.
+
+**I/O breakout:** TESTEN is connected to ground. The GPIO pins, along with SWCLK and SWDIO, are brought out through two 1x20 headers and one 1x3 header. The layout follows the Raspberry Pi Pico pinout closely as possible. VSYS, 3V3_EN and ADC_VREF are not included since there is no battery support. This frees up pins for GPIOs, such as GPIO29, which's ADC-capable and replaces the unused GPIO25. The ESP32’s GPIO connections are also brought out where needed.
+
+**LED indication:** Two LEDs are added to the board. One is connected to an RP2040 GPIO through a 470Ω limiting resistor. The other is connected to the 3.3V rail through a 1KΩ resistor. These LEDs provide feedback.
 
 ### 2. Footprints
 
-- **RP2040 (`U1`):** `QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm`, straight from the datasheet.
-- **Wireless module (`U4`):** `ESP32-C3-MINI-1_HandSoldering` (`ESP32-C3-MINI-1-H4X`), added for 2.4GHz Wi-Fi/BLE connectivity.
-- **Decoupling capacitors (`C1–C13`, `C15–C16`, `C18`, `C20`, `C22`):** `0402` (`C_0402_1005Metric`) for all small-signal and load capacitors (`100nF`, `1µF`, and `33pF`).
-- **Bulk capacitors (`C14`, `C17`, `C19`, `C21`, `C23`):** `0603` (`C_0603_1608Metric`) for the `10µF` and `22µF` power/regulator capacitors, giving them the extra physical room they need.
-- **Resistors (`R1–R15`):** `0402` (`R_0402_1005Metric`) for all current-limiting, damping, pull-up, and CC pull-down resistors (`27Ω`, `470Ω`, `1kΩ`, `5.1kΩ`, and `10kΩ`).
-- **LEDs (`D1`, `D2`):** `0603` (`LED_0603_1608Metric`) for status indication (`19-217/BHC-ZL1M2RY/3T` and `KT-0603R`).
-- **Buck converter (`U2`):** `TSOT-23-6` (`AP63203WU-7`), replacing the linear LDO for higher-efficiency 3.3V regulation.
-- **Power inductor (`L1`):** `L_Taiyo-Yuden_NR-40xx_HandSoldering` (`3.9µH`, `ANR4030T3R9M`) paired with the AP63203 buck regulator.
-- **USB ESD protection (`U5`):** `SOT-23-6` (`USBLC6-2SC6`) protecting the USB data lines.
-- **USB-C receptacle (`J1`):** `USB_C_Receptacle_HRO_TYPE-C-31-M-12` — JLCPCB has no true basic-library USB-C part.
-- **Header pins (`J2–J4`):** `PinHeader_1x20_P2.54mm_Vertical` (×2) and `PinHeader_1x03_P2.54mm_Vertical`.
-- **Tactile switches (`SW1–SW3`):** `SW_Push_SPST_NO_Alps_SKRK` (×3, `SKRKAHE020`), a compact SMD footprint in JLCPCB's basic library.
-- **Crystal (`Y1`):** `Crystal_SMD_3225-4Pin_3.2x2.5mm` (`12MHz`, `X322512MSB4SI`), also a JLCPCB basic part — pin 1/3 orientation double-checked against the datasheet.
-- **Flash (`U3`):** `W25Q16JVZPIQ` in the `Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm` package — the same flash chip used on the real Pi Pico, swapped from the datasheet's larger W25Q128JVS.
+- **1uF (C1, C4, C18)** `C_0402_1005Metric`
+- **100nF (C2, C3, C5, C6, C7, C8, C9, C10, C11, C12, C13, C20, C22)** `C_0402_1005Metric`
+- **10uF (C14, C17, C23)** `C_0603_1608Metric`
+- **33pF (C15, C16)** `C_0402_1005Metric`
+- **22uF (C19, C21)** `C_0603_1608Metric`
+- **19-217/BHC-ZL1M2RY/3T (D1)** `LED_0603_1608Metric`
+- **KT-0603R (D2)** `LED_0603_1608Metric`
+- **TYPE-C-31-M-12 (J1)** `USB_C_Receptacle_HRO_TYPE-C-31-M-12`
+- **2.54-1\*20 (J2, J3)** `PinHeader_1x20_P2.54mm_Vertical`
+- **2.54-1\*3P针 (J4)** `PinHeader_1x03_P2.54mm_Vertical`
+- **3.9uH (L1)** `L_Taiyo-Yuden_NR-40xx_HandSoldering`
+- **5.1kΩ (R1, R2)** `R_0402_1005Metric`
+- **1kΩ (R3, R6, R13)** `R_0402_1005Metric`
+- **27Ω (R4, R5)** `R_0402_1005Metric`
+- **10kΩ (R7, R9, R10, R11, R12, R14, R15)** `R_0402_1005Metric`
+- **470Ω (R8)** `R_0402_1005Metric`
+- **SKRKAHE020 (SW1, SW2, SW3)** `SW_Push_SPST_NO_Alps_SKRK`
+- **RP2040 (U1)** `QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm`
+- **AP63203WU-7 (U2)** `TSOT-23-6`
+- **W25Q16JVZPIQ (U3)** `Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm`
+- **ESP32-C3-MINI-1-H4X (U4)** `ESP32-C3-MINI-1_HandSoldering`
+- **USBLC6-2SC6 (U5)** `SOT-23-6`
+- **12MHz (Y1)** `Crystal_SMD_3225-4Pin_3.2x2.5mm`
 
 ### 3. Printed Circuit Board Assembly
 
@@ -86,7 +86,7 @@ KiCad PCB Window
 
 **Platform:** The schematic was drawn; the PCB was routed entirely; and the footprints were selected entirely in KiCad, but the components were added through Device Standardization of EasyEDA.
 
-**Silkscreen:** reference designators and values were batch-moved from the `F.Fab` layer to `F.Silkscreen` using KiCad's footprint text field batch update (filtered by layer, applied to functional text items). Less-useful `C#`/`R#` labels on small passives were deleted for a cleaner look, and bottom-side GPIO labels were checked for correct mirroring/orientation.
+**Silkscreen:** Reference designators and values were batch-moved from the `F.Fab` layer to `F.Silkscreen` using KiCad's footprint text field batch update. Bottom-side GPIO labels were checked for correct mirroring/orientation. Board name, author's name (my name), and the month with year were added.
 
 ---
 
@@ -143,7 +143,7 @@ Full sourcing sheet: [`/Bill of Materials`](https://github.com/SunritHazra/Hackr
 
 ## AI Usage
 
-The schematic, footprint selection, PCB layout, routing, and all fabrication decisions were done manually by following the Hack Club guide and several datasheets and online materials. AI tools were used only in a supporting role, to eliminate errors, search for the right online guides/datasheets, search for components (and selection), check the sanity of the schematic and routing, and explain to me what on earth I was even about to make.
+The schematic, footprint selection, PCB layout, routing, and all fabrication decisions were done manually by following the Hack Club guide and several datasheets and online materials. AI tools were used only in a supporting role, to eliminate errors, search for the right online guides/datasheets, search for components (and selection), check the sanity of the schematic and routing, and explain to me what on earth I was even about to make. I openly declare that I have used AI to convert all the designators and footprint names to be enclosed in backticks like `this`.
 
 ---
 
