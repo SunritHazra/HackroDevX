@@ -10,13 +10,13 @@ An open-source development board based on the Raspberry Pi RP2040 SoC, with an E
 
 ## Renders
 
-### Top View
-
-![Top_View](Gallery/Top_View.png)
-
 ### 45° View
 
 ![45°_View](Gallery/45°_View.png)
+
+### Top View
+
+![Top_View](Gallery/Top_View.png)
 
 ### Bottom Corner View
 
