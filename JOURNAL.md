@@ -5,7 +5,7 @@ Author: Sunrit Hazra
 Description: A development board (devboard) based on the Raspberry Pi RP2040 SoC with USB-C connectivity.
 Created on: 06-30-2026  
 Started on: 27-06-2026
-Updated on: 29-12-2026
+Updated on: 30-12-2026
 Design Progress (%): 100%
 PC (Laptop) Used: ASUS Vivobook 15 X540UAR
 Credits: Forge YSWS — Hack Club (USA)
@@ -523,13 +523,15 @@ This is the final BOM with all the parts:
 
 Saved the full BOM, LCSC BOM, and PCB renders.
 
-Here's the lapse of today's session: [HDX-LPS-12-D12]()
+I also started rewriting the README.md.
+
+Here's the lapse of today's session: [HDX-LPS-12-D12](https://lapse.hackclub.com/timelapse/e7AA5IgcOl8N)
 
 **Total time spent: 3h 30m**
 
 ---
 
-# Day 13 — 24.12.2026: 
+# Day 13 — 30.12.2026: 
 
 
 
