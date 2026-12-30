@@ -1,10 +1,15 @@
 ---
-**Title:** HackroDevX  
-**Author:** Sunrit Hazra  
-**Description:** A development board (devboard) based on Raspberry Pi RP2040 SoC with USB-C connectivity.
-**Created on:** 2026-06-30  
-**Designing Progress (%): 90%**
-**Building Progress (%): 0%**
+
+Title: HackroDevX
+Author: Sunrit Hazra  
+Description: A development board (devboard) based on the Raspberry Pi RP2040 SoC with USB-C connectivity.
+Created on: 06-30-2026  
+Started on: 27-06-2026
+Updated on: 30-12-2026
+Design Progress (%): 100%
+PC (Laptop) Used: ASUS Vivobook 15 X540UAR
+Credits: Forge YSWS — Hack Club (USA)
+
 ---
 
 # Day 1 — 27.06.2026: Drawing the Schematic, Assigning Footprints & Placing Components
@@ -56,7 +61,7 @@ And I fixed it carefully by understanding what the connections meant.
 
 <img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/6a7e96a0-3e53-44df-ba0f-44bcd3efd251" />
 
-Next came footprints. For the most part I stuck close to what the guide uses, since JLCPCB's basic/extended part split makes a lot of these decisions for you anyway:
+Next came footprints. For the most part, I stuck close to what the guide uses, since JLCPCB's basic/extended part split makes a lot of these decisions for you anyway:
 
 - **RP2040:** QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm, straight off the datasheet.
 - **Decoupling capacitors and resistors:** 0402 for all the small signal caps and resistors, since anything smaller gets hard to hand-place and 0402 is plenty stable for low current.
@@ -72,11 +77,11 @@ Because I swapped in a different crystal than the guide's reference part, its lo
 
 With footprints assigned, I switched over to the PCB editor and hit F8 to update the PCB from the schematic. I drew the board outline next: the guide uses a compact **21×51mm** Pico-shaped outline, but I gave myself more breathing room (length) unintentionally and sized mine at **21mm × 51.5mm** instead.
 
-From there I placed the two big 1x20 headers using Positioning Tools against the board's corners, then placed the RP2040 dead center then moved it a little down, the USB-C connector up near the top edge, the LDO close to VBUS, the flash memory right next to the RP2040's QSPI pins, and the crystal tight against XIN/XOUT with its load caps and damping resistor sitting right beside it. Then I went through and grouped all the decoupling caps next to whichever pins they were actually decoupling, RP2040 caps together, LDO bulk caps together, and so on.
+From there, I placed the two big 1x20 headers using Positioning Tools against the board's corners, then placed the RP2040 dead center then moved it a little down, the USB-C connector up near the top edge, the LDO close to VBUS, the flash memory right next to the RP2040's QSPI pins, and the crystal tight against XIN/XOUT with its load caps and damping resistor sitting right beside it. Then I went through and grouped all the decoupling caps next to whichever pins they were actually decoupling, RP2040 caps together, LDO bulk caps together, and so on.
 
 By the end of the day I had every component placed except some capacitors and resistors and the board outline drawn, but nothing routed yet.
 
-Here's the lapse of today's session: [HackroDevX-LPS-1-D1](https://lapse.hackclub.com/timelapse/FK_UCOY82zEO)
+Here's the lapse of today's session: [HDX-LPS-1-D1](https://lapse.hackclub.com/timelapse/FK_UCOY82zEO)
 
 **Total time spent: 3h 15m**
 
@@ -98,7 +103,7 @@ Here's a glimpse of what I had achieved by the end of the day:
 
 <img width="1365" height="708" alt="image" src="https://github.com/user-attachments/assets/65aa217f-e758-4a21-a872-f5569a3b56e7" />
 
-Here're the lapses of today's session: [HackroDevX-LPS-2-D2-1](https://lapse.hackclub.com/timelapse/aFMjs7GqHVZj) and [HackroDevX-LPS-2-D2-2](https://lapse.hackclub.com/timelapse/7HHVShKjE44z)
+Here're the lapses of today's session: [HDX-LPS-2-D2-1](https://lapse.hackclub.com/timelapse/aFMjs7GqHVZj) and [HDX-LPS-2-D2-2](https://lapse.hackclub.com/timelapse/7HHVShKjE44z)
 
 **Total time spent: 2h 20m**
 
@@ -142,7 +147,7 @@ Here's the JLCPCB BOM:
 
 With the BOM fully matched, I've landed at the JLCPCB cart, everything uploaded and matched, but not checked out yet.
 
-Here's the lapse of today's session: [HackroDevX-LPS-3-D3](https://lapse.hackclub.com/timelapse/XPbqHUrSpcms)
+Here's the lapse of today's session: [HDX-LPS-3-D3](https://lapse.hackclub.com/timelapse/XPbqHUrSpcms)
 
 **Total time spent: 6h 10m**
 
@@ -168,9 +173,9 @@ Day #3
 
 1. I also fixed a major bottleneck of the project: the crazy length difference between the D+ and D- length. It was a whopping 6.5 mm+ in different and the maximum I could afford was 0.2 mm. At the time, I did not realize that it would have major drawback with the fast incoming data. Anyways, I fixed it by moving the switch a little to the right and unconnecting some nets. Then, using differential pair, I properly routed them and made sure that the difference between their length is minimal. With that ensured, I connected the things that I had moved and unrouted.
 
-2. After the lapse [HackroDevX-LPS-4-D4-1](https://lapse.hackclub.com/timelapse/-wHSsLC3JRmy), I started another lapse where I logged Day 3 full. But unfortunately, the second lapse failed and didn't compile. The time I took for the failed session was roughly a little over one hour. Like, 1 hour 4 minutes or something.
+2. After the lapse [HDX-LPS-4-D4-1](https://lapse.hackclub.com/timelapse/-wHSsLC3JRmy), I started another lapse where I logged Day 3 full. But unfortunately, the second lapse failed and didn't compile. The time I took for the failed session was roughly a little over one hour. Like, 1 hour 4 minutes or something.
 
-Here're the lapses of today's session: [HackroDevX-LPS-4-D4-1](https://lapse.hackclub.com/timelapse/-wHSsLC3JRmy) and [HackroDevX-LPS-4-D4-2]()
+Here're the lapses of today's session: [HDX-LPS-4-D4-1](https://lapse.hackclub.com/timelapse/-wHSsLC3JRmy) and [HDX-LPS-4-D4-2]()
 
 **Total time spent: 5h 15m**
 
@@ -197,7 +202,7 @@ With this, the only things left incomplte are as follows:
 - Adding images and renders.
 - Completeing the Order by choosing components.
 
-Here's the lapse of today's session: [HackroDevX-LPS-5-D5](https://lapse.hackclub.com/timelapse/kIgZJ82Pi4lN)
+Here's the lapse of today's session: [HDX-LPS-5-D5](https://lapse.hackclub.com/timelapse/kIgZJ82Pi4lN)
 
 **Total time spent: 5h 20m**
 
@@ -207,11 +212,11 @@ Here's the lapse of today's session: [HackroDevX-LPS-5-D5](https://lapse.hackclu
 
 Today was the final day of the engineering process of this project.
 
-Yesterday, I wrote the Readme, Journals and everything but I didn't add the images or even capture the renders needed for my project, out of my tiredness (and lazyness). Thus, today I added the images and renders, as well as completed the cart order by selecting all the components.
+Yesterday, I wrote the README, journals, and everything, but I didn't add the images or even capture the renders needed for my project, out of my tiredness (and lazyness). Thus, today I added the images and renders, as well as completed the cart order by selecting all the components.
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/12cce5b1-2e7d-4bdb-bf8a-478fdbdefa81" />
 
-This is the screenshot of the order pending for payment, with a cost breakdown.
+This is a screenshot of the order pending payment, with a cost breakdown.
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/39e94a04-61f3-44fb-a425-d15d3adf34f7" />
 
@@ -221,8 +226,317 @@ Here's a screenshot of the repository itself:
 
 <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d92322a7-df56-4e54-bfd9-afdfd7a26506" />
 
-Here's the lapse of today's session: [HackroDevX-LPS-6-D6]()
+Here's the lapse of today's session: [HDX-LPS-6-D6](https://lapse.hackclub.com/timelapse/QloNJHR3ImSF)
 
 **Total time spent: 2h 40m**
+
+---
+
+# Day 7 — 11.12.2026: Adding LED, WiFi/Bluetooth, and Circuit Protection to Schematic [incomplete]
+
+On 31 July, 2026, I got this project returned for changes with this message: 
+
+"Hey! Nice project, your journals are really detailed, and it seems like a lot of effort was put into this. I cannot approve this because this is in violation of one of the guidelines of Forge. This project needs to be unique and cannot just be a 1:1 copy of a tutorial project. You can try to implement additional features to it, such as wifi/bluetooth or add circuit protection.
+
+Your PCB seems to have silkscreen getting clipped. This means that your silkscreen will not come out the way you might intend it to be. You should fix it by moving it or adjusting the size. Also, your PCB is really messy right now, mainly because of your ground and 3V3 traces. Try to adjust your GND plane settings so that you can avoid having ground traces. Other than that, this looks good. Reply in this thread if you have any questions or think I made a mistake."
+
+I don't know how I overlooked the fact that this was a 1-1 copy of the guide. So, as he suggested, I decided to add both circuit protection and bluetooth/WiFi, along with an LED on the GPIO25 pin of the RP2040.
+
+The first step was to add an LED. Here's how I added the LED:
+
+1. Added a 470 Ω resistor and connected it to the GPIO25 pin of the RP2040.
+2. Added an LED with the anode connected to the 470 Ω resistor, and the cathode connected to GND.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/c7b5fc27-234a-4547-be93-86e62abdefdd" />
+
+Setting GPIO25 HIGH (3.3V) turns the LED on; setting it LOW (0V) turns it off.
+
+The next step was to add the WiFi/Bluetooth module. Here's how I replaced the regulator first and then added the WiFi/Bluetooth:
+
+1. I did a little bit of research and found ESP32-C3-MINI-1 to be the most convenient to use with RP2040. But adding this meant that I had to change the shape of my devboard. But I was fine with it and added it.
+2. I started adding the connections, using [this](https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf) datasheet as a reference.
+3. But I soon came to know that a combined RP2040 and ESP32-C3-MINI-1 system needs at least a 500 mA to 600 mA 3.3V regulator. But the regulator that I was using was MCP1700x-330xxTT, which gives 250 mA output. So, I replaced it with AP2112K-3.3.
+4. Connected the VIN to VBUS and VOUT to +3V3.
+5. I read [this](https://www.diodes.com/assets/Datasheets/AP2112.pdf) datasheet to know what to do with the enable pin. To make sure the output is 3.3 V every time it is on, I connected it to VBUS.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/0a42e55d-17b5-497d-8fec-6356850ead6e" />
+
+Next, it was time for the ESP32-C3-MINI-1.
+
+I began by connecting the 3V3 and GND with capacitors and arranging the schematic. Initially, I connected the GPIO pins of the RP2040 with the ESP GPIOs, directly shorting them. But then, I read through [this](https://documentation.espressif.com/esp32-c3_datasheet_en.pdf#cd-pins-peri-assignment) datasheet to understand how to connect the RP2040 with the ESP32-C3-MINI-1. I found out that they use the UART protocol to communicate. This meant that I have to connect them alternatively instead of directly.
+
+Here's how I wired the ESP-CE-MINI-1:
+
+1. **Power & Decoupling:** Connected the `3V3` pin (pin 3) to `+3V3` along with `10 µF` (`C19`) and `100 nF` (`C20`) decoupling capacitors to stabilize the rail during Wi-Fi/BLE TX current spikes (up to ~350 mA), and tied all ground pins (`1, 2, 11, 14, 36–53`, including the thermal `EPAD`) to `GND`.
+2. **Crossed UART:** Connected RP2040 `GPIO00` (UART0 TX) to ESP32-C3 `GPIO20` (`U0RXD`, pin 30), and RP2040 `GPIO01` (UART0 RX) to ESP32-C3 `GPIO21` (`U0TXD`, pin 31).
+3. **Enable & Reset Delay:** Added a `10 kΩ` pull-up resistor (`R9`) to `+3V3` and a `1 µF` capacitor (`C18`) to `GND` on the `EN` pin (pin 8), along with a tactile reset button (`SW2`) to `GND` to ensure proper power-up timing (`tSTBL`).
+4. **Boot Strapping Pins:** Added `10 kΩ` pull-up resistors to `+3V3` on the strapping pins—`GPIO8` (`R11`), `GPIO9` (`R10`), and `GPIO2` (`R12`, shared with `GPIO16`)—so the module reliably boots into normal SPI flash mode. I also added a boot button (`SW3`) on `GPIO9` to `GND` to allow entering Joint Download Boot mode for flashing.
+5. **Extra GPIO Breakout:** Broke out remaining usable GPIOs (`GPIO03`, `GPIO04`, `GPIO05`, `GPIO10`) to headers (`J2` and `J5`) and marked unused/reserved pins (`NC`, `GPIO06`, `GPIO07`, `GPIO18`, `GPIO19`) with no-connect flags.
+
+Final schematic by the end of the day.
+
+<img width="1000" height="707" alt="image" src="https://github.com/user-attachments/assets/f0c6ecaf-324e-4956-852d-941d80ac4ebd" />
+
+But I still hadn't added the circuit protection.
+
+Here's the lapse of today's session: [HDX-LPS-7-D7](https://lapse.hackclub.com/timelapse/YzZpWIUSAsCS)
+
+**Total time spent: 4h 10m**
+
+---
+
+# Day 8 — 12.12.2026: Adding Circuit Protection
+
+I began by cleaning up the schematic from the last day first. I arranged the capacitors across +3V3 and GND from throughout the different symbols into a designated area with all the capacitors. I also realised that a new connector pins isn't necessary and would take up space. So, I removed it and utilised the remaining pins of the existing connector pins, which were connected to GND.
+
+<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/9982745d-14a4-46df-9abd-ce66ccfafef7" />
+
+Then it was time to add the circuit protection for the devboard. I chose to add USBLC6-2SC6. The USBLC6-2SC6 is an STMicroelectronics low-capacitance ESD and transient voltage suppression (TVS) diode array in an SOT-23-6 (SOT23-6L) package. I read [this](https://www.st.com/resource/en/datasheet/cd00050750.pdf) datasheet and made the connection like this:
+
+USB D+ went to pins 1 and 6. USB D- went to pins 3 and 4. VBUS went to pin 5, and GND went to pin 2.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/81a39fc6-e7eb-48a0-add9-8aa007d9ccd7" />
+
+Then I also decided to add an LED for the dev board to indicate when it is powered on. So, the anode went to +3V3 through a 1 kΩ resistor, and the cathode went to GND. With this, I could make sure that the dev board is powered on.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/d4fc8076-0f3a-403a-92dc-5679282740dd" />
+
+With the LEDs and circuit protection added, the schematic is basically complete. ERC was a success. 
+
+Here's the lapse of today's session: [HDX-LPS-8-D8](https://lapse.hackclub.com/timelapse/78sIGIk0csEw)
+
+**Total time spent: 1h 05m**
+
+---
+
+# Day 9 — 14.12.2026: Completing the Schematic & Arranging the Components on PCB
+
+Since there were new components added, I wanted to make sure there is enough headroom for the current. I decided to replace the AP2112K regulator with the AP63203WU buck converter instead. The AP63203 is a 2A synchronous buck (step-down) DC-DC converter IC from Diodes Incorporated that steps down a 3.8V–32V input to a fixed 3.3V output. I followed [this](https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf) datasheet for the connections.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/7afb065b-d175-4cac-87c0-95260775de06" />
+
+This is what the schematic looks like now:
+
+<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/a58f9a7a-d6f9-4ebd-b200-f8fdfc93b6f0" />
+
+But for readability, I also arranged the symbol blocks in a new way.
+
+<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/a3abd7c8-1ca0-4c34-ae36-8e7f038c85b4" />
+
+Then I made two minor changes: I added the ESP_GPIO08 with a 10 kΩ resistor to +3V3, renamed the net label connected to the ESP32's GPIO2 from GPIO16 to ESP_GPIO02, and added a 10 kΩ resistor from +3V3 to RUN.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/bd92052a-9f23-4447-9511-adb4bfe61d0e" />
+
+With this, the schematic was complete. I ran ERC and deleted the remaining problems with the flags. I also checked the schematic using ChatGPT for assurance.
+
+<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/ca695f11-6b58-433a-a628-e63f37cd23a0" />
+
+I was then able to finally get started with footprint selection for the components.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/c714375e-87e4-44b1-8a86-7cbdb2d0b96d" />
+
+For both the LEDs, I chose LED_SMD:LED_0603_1608Metric.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/4d779788-4ea6-4d5c-8fca-f9022a6811b6" />
+
+For the inductor, I chose Inductor_SMD:L_Taiyo-Yuden_NR-40xx_HandSoldering.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/b4c34b9d-ce02-4c6e-a6ac-b4646c148eb3" />
+
+For R8 to R15 I chose Resistor_SMD:R_0402_1005Metric.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/9dcff88a-6e35-4c1d-a1c3-d51666f688b1" />
+
+For the SW2 and SW3, I chose Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK.
+
+Then I downloaded ESP32-C3-MINI-1_HandSoldering.kicad_mod from [here](https://cadlab.io/project/27498/main/files/kicad-libraries-main/footprints/Espressif.pretty/ESP32-C3-MINI-1_HandSoldering.kicad_mod) and imported it into KiCad. Then I chose it for the ESP32-MINI-1.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/82a3b027-6d5d-4b7d-8767-4c94b066b6b8" />
+
+With this, I imported the changes into the PCB:
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/19faa828-c117-4f4e-8b67-3fa2dcd9ca3e" />
+
+I made a few decisions for the PCB layout:
+
+1. Changed board dimensions from 51.5 mm by 21 mm to 51 mm by 25 mmm.
+2. Changed the PCB from 2 layers to 4 layers because of so many components.
+3. I arranged the components like this:
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/7a861ae4-6203-4992-ba19-4c7cac106e6e" />
+
+Here's the lapse of today's session: [HDX-LPS-9-D9](https://lapse.hackclub.com/timelapse/7u9qt7TL1hzu)
+
+**Total time spent: 2h 50m**
+
+---
+
+# Day 10 — 15.12.2026: Comfirming Component Positions & Routing PCB
+
+To make sure that I route and place things sensibly, I relied on [this](https://documentation.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/pcb-layout-design.html?title=ESP32-C3%20%E7%A1%AC%E4%BB%B6%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97#general-principles-of-pcb-layout-for-the-chip) guide. 
+
+It is recommended to use a four-layer PCB design:
+
+* Layer 1 (TOP): Signal traces and components.
+* Layer 2 (GND): No signal traces here to ensure a complete GND plane.
+* Layer 3 (POWER): GND plane should be applied to better isolate the RF and crystal. Route power traces and a few signal traces on this layer, provided that there is a complete GND plane under the RF and crystal.
+* Layer 4 (BOTTOM): Route a few signal traces here. It is not recommended to place any components on this layer.
+
+I changed the arrangement to optimise the traces.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/6ae41476-dfbc-43c6-933e-7c646416f67d" />
+
+Once the arrangement was mostly confirmed, I also placed the capacitors and resistors.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/d0d84766-5a62-4de0-a812-7425cdde9a4f" />
+
+Routed everything except the grounds.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/2be1769c-c1b7-44a6-93a7-351ecddfa18b" />
+
+Applied copper pours and cleared all errors.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/4ae9d983-9a49-4677-bb07-1f7872fb67dc" />
+
+Here's the lapse of today's session: [HDX-LPS-10-D10](https://lapse.hackclub.com/timelapse/uYlhKCgtXfq0)
+
+**Total time spent: 5h 00m**
+
+---
+
+# Day 11 — 16.12.2026: Completing Routing & Adding Components to Cart
+
+PCB was completely routed and free from all violations. But the differential pairs varied greatly in length. So, I unrouted some capacitors and the W25Q16JVZPIQ TR and then repositioned compoents, making sure that the differential pairs do not vary in length. With this,
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/3146bab9-2fa2-4298-9d9e-eec1e1dd8a1a" />
+
+I also fixed the position of the Silkscreen text on both sides of the PCB. I also rearranged some components so that the text isn't hidden. But there was no space for the Hack Club flag, so I had to delete it.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/f45a0f68-d747-4fbb-8ad1-456e7705c1a7" />
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/cf4965db-8de1-4712-861f-b2c5364ea46f" />
+
+I finally had the ability to choose the components from LCSC now.
+
+So, I exported all the files, compressed the gerbers into a ZIP, and added them to the JLCPCB cart.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/ad4383f7-5094-4291-8ff1-273b61887368" />
+
+But when it came to component selection, I decided to hand-solder all the parts, or it would be really expensive to order it as a PCBA from JLCPCB. I uploaded the BOM and POS files and soon realised that I was going to struggle with component selection. I manually started selecting the components in the cart. But then I decided to use Device Standardization in EasyEDA Pro because it is much easier to order components from there.
+
+<img width="1365" height="734" alt="image" src="https://github.com/user-attachments/assets/293841c9-f482-41da-8f74-4b49e4f8ca6e" />
+
+So, one by one, I began choosing components in EasyEDA Pro. I chose 8 of the 23 different sorts:
+
+| No. | Quantity | Comment               | Designator                                   | Footprint                                         | Value | Manufacturer Part     | Manufacturer  | Supplier Part | Supplier |
+|-----|----------|-----------------------|----------------------------------------------|---------------------------------------------------|-------|-----------------------|---------------|---------------|----------|
+| 1   | 3        | 1uF                   | C1,C4,C18                                    | Capacitor_SMD:C_0402_1005Metric                   | 1uF   | CL05A105KA5NQNC       | SAMSUNG(三星)   | C52923        | LCSC     |
+| 2   | 13       | 100nF                 | C2,C3,C5,C6,C7,C8,C9,C10,C11,C12,C13,C20,C22 | Capacitor_SMD:C_0402_1005Metric                   | 100nF | CL05B104KO5NNNC       | SAMSUNG(三星)   | C1525         | LCSC     |
+| 3   | 3        | 10uF                  | C14,C17,C23                                  | Capacitor_SMD:C_0603_1608Metric                   | 10uF  | CC0603MRX5R7BB106     | YAGEO(国巨)     | C109457       | LCSC     |
+| 4   | 2        | 33pF                  | C15,C16                                      | Capacitor_SMD:C_0402_1005Metric                   | 33pF  | 0402CG330J500NT       | FH(风华)        | C1562         | LCSC     |
+| 5   | 2        | 22uF                  | C19,C21                                      | Capacitor_SMD:C_0603_1608Metric                   | 22uF  | CL10A226MQ8NRNC       | SAMSUNG(三星)   | C59461        | LCSC     |
+| 6   | 1        | 19-217/BHC-ZL1M2RY/3T | D1                                           | LED_SMD:LED_0603_1608Metric                       |       | 19-217/BHC-ZL1M2RY/3T | EVERLIGHT(亿光) | C72041        | LCSC     |
+| 7   | 1        | KT-0603R              | D2                                           | LED_SMD:LED_0603_1608Metric                       |       | KT-0603R              | KENTO           | C2286         | LCSC     |
+| 8   | 1        | TYPE-C-31-M-12        | J1                                           | Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12 |       | TYPE-C-31-M-12        | 韩国韩荣         | C165948       | LCSC     |
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/b7ad4020-5096-4aaf-8e3a-1cf8ba5355bb" />
+
+Here's the lapse of today's session: [HDX-LPS-11-D11](https://lapse.hackclub.com/timelapse/gDpOYwnjxuou)
+
+**Total time spent: 3h 05m**
+
+---
+
+# Day 12 — 22.12.2026: 
+
+In the last session, I had assigned the LCSC part to 8 components. I did the rest today.
+
+| No. | Quantity | Comment               | Designator                                   | Footprint                                                   | Value      | Manufacturer Part     | Manufacturer        | Supplier Part | Supplier |
+|-----|----------|-----------------------|----------------------------------------------|-------------------------------------------------------------|------------|-----------------------|---------------------|---------------|----------|
+| 1   | 3        | 1uF                   | C1,C4,C18                                    | Capacitor_SMD:C_0402_1005Metric                             | 1uF        | CL05A105KA5NQNC       | SAMSUNG(三星)         | C52923        | LCSC     |
+| 2   | 13       | 100nF                 | C2,C3,C5,C6,C7,C8,C9,C10,C11,C12,C13,C20,C22 | Capacitor_SMD:C_0402_1005Metric                             | 100nF      | CL05B104KO5NNNC       | SAMSUNG(三星)         | C1525         | LCSC     |
+| 3   | 3        | 10uF                  | C14,C17,C23                                  | Capacitor_SMD:C_0603_1608Metric                             | 10uF       | CC0603MRX5R7BB106     | YAGEO(国巨)           | C109457       | LCSC     |
+| 4   | 2        | 33pF                  | C15,C16                                      | Capacitor_SMD:C_0402_1005Metric                             | 33pF       | 0402CG330J500NT       | FH(风华)              | C1562         | LCSC     |
+| 5   | 2        | 22uF                  | C19,C21                                      | Capacitor_SMD:C_0603_1608Metric                             | 22uF       | CL10A226MQ8NRNC       | SAMSUNG(三星)         | C59461        | LCSC     |
+| 6   | 1        | 19-217/BHC-ZL1M2RY/3T | D1                                           | LED_SMD:LED_0603_1608Metric                                 |            | 19-217/BHC-ZL1M2RY/3T | EVERLIGHT(亿光)       | C72041        | LCSC     |
+| 7   | 1        | KT-0603R              | D2                                           | LED_SMD:LED_0603_1608Metric                                 |            | KT-0603R              | KENTO                 | C2286         | LCSC     |
+| 8   | 1        | TYPE-C-31-M-12        | J1                                           | Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12           |            | TYPE-C-31-M-12        | 韩国韩荣               | C165948       | LCSC     |
+| 9   | 2        | Conn_01x20            | J2,J3                                        | Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical  | Conn_01x20 |                       |                       |               |          |
+| 10  | 1        | Conn_01x03            | J4                                           | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical  | Conn_01x03 |                       |                     |               |          |
+| 11  | 1        | 3.9uH                 | L1                                           | Inductor_SMD:L_Taiyo-Yuden_NR-40xx_HandSoldering            | 3.9uH      | ANR4030T3R9M          | APV(爱普微)            | C6808101      | LCSC     |
+| 12  | 2        | 5.1kΩ                 | R1,R2                                        | Resistor_SMD:R_0402_1005Metric                              | 5.1kΩ      | 0402WGF5101TCE        | UNI-ROYAL(厚声)       | C25905        | LCSC     |
+| 13  | 3        | 1kΩ                   | R3,R6,R13                                    | Resistor_SMD:R_0402_1005Metric                              | 1kΩ        | 0402WGF1001TCE        | UNI-ROYAL(厚声)       | C11702        | LCSC     |
+| 14  | 2        | 27Ω                   | R4,R5                                        | Resistor_SMD:R_0402_1005Metric                              | 27Ω        | 0402WGF270JTCE        | UNI-ROYAL(厚声)       | C25100        | LCSC     |
+| 15  | 7        | 10kΩ                  | R7,R9,R10,R11,R12,R14,R15                    | Resistor_SMD:R_0402_1005Metric                              | 10kΩ       | 0402WGF1002TCE        | UNI-ROYAL(厚声)       | C25744        | LCSC     |
+| 16  | 1        | 470Ω                  | R8                                           | Resistor_SMD:R_0402_1005Metric                              | 470Ω       | 0402WGF4700TCE        | UNI-ROYAL(厚声)       | C25117        | LCSC     |
+| 17  | 3        | SKRKAHE020            | SW1,SW2,SW3                                  | Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK                 |            | SKRKAHE020            | ALPSALPINE(阿尔卑斯阿尔派) | C202388       | LCSC     |
+| 18  | 1        | RP2040                | U1                                           | Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm         |            | RP2040                | Raspberry Pi(树莓派)   | C2040         | LCSC     |
+| 19  | 1        | AP63203WU-7           | U2                                           | Package_TO_SOT_SMD:TSOT-23-6                                |            | AP63203WU-7           | DIODES(美台)          | C780769       | LCSC     |
+| 20  | 1        | W25Q16JVZPIQ          | U3                                           | Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm     |            | W25Q16JVZPIQ          | Winbond(华邦)         | C2456208      | LCSC     |
+| 21  | 1        | ESP32-C3-MINI-1-N4    | U4                                           | ESP32-C3-MINI-1_HandSoldering:ESP32-C3-MINI-1_HandSoldering |            | ESP32-C3-MINI-1-N4    | ESPRESSIF(乐鑫)       | C2838502      | LCSC     |
+| 22  | 1        | USBLC6-2SC6           | U5                                           | Package_TO_SOT_SMD:SOT-23-6                                 |            | USBLC6-2SC6           | TECH PUBLIC(台舟)     | C2827654      | LCSC     |
+| 23  | 1        | 12MHz                 | Y1                                           | Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm                     | 12MHz      | X322512MSB4SI         | YXC(扬兴晶振)           | C9002         | LCSC     |
+
+This is how the Device Standardization looks:
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/2f42a713-554e-49c2-9025-eed6aee5874d" />
+
+This is how the PCB looks with the components:
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/4c0db751-31c2-4e5f-9929-c9c6fde45dc5" />
+
+I added the BOM to the LCSC cart. I had to change the D1 LCSC Supplier part to C2986058. I also added [C49257](https://www.lcsc.com/product-detail/C49257.html) for J1, and [C5156618](https://www.lcsc.com/product-detail/C5156618.html) for J2 and J3.
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/bc0b5664-e93f-47ed-ae12-53bd83fc99f3" />
+
+I chose Singapore Post for shipping because it was the cheapest option. This is how the final cart looks: 
+
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/61a9cc16-f3ab-4435-be42-c8e69c95d4c0" />
+
+This is the final BOM with all the parts:
+
+| No. | Quantity | Comment               | Designator                                   | Footprint                                                   | Value  | Manufacturer Part     | Manufacturer        | Supplier Part | Supplier | LCSC Price | Category                                                         |
+|-----|----------|-----------------------|----------------------------------------------|-------------------------------------------------------------|--------|-----------------------|---------------------|---------------|----------|------------|------------------------------------------------------------------|
+| 1   | 3        | 1uF                   | C1,C4,C18                                    | Capacitor_SMD:C_0402_1005Metric                             | 1uF    | CL05A105KA5NQNC       | SAMSUNG(三星)         | C52923        | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 2   | 13       | 100nF                 | C2,C3,C5,C6,C7,C8,C9,C10,C11,C12,C13,C20,C22 | Capacitor_SMD:C_0402_1005Metric                             | 100nF  | CL05B104KO5NNNC       | SAMSUNG(三星)         | C1525         | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 3   | 3        | 10uF                  | C14,C17,C23                                  | Capacitor_SMD:C_0603_1608Metric                             | 10uF   | CC0603MRX5R7BB106     | YAGEO(国巨)           | C109457       | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 4   | 2        | 33pF                  | C15,C16                                      | Capacitor_SMD:C_0402_1005Metric                             | 33pF   | 0402CG330J500NT       | FH(风华)              | C1562         | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 5   | 2        | 22uF                  | C19,C21                                      | Capacitor_SMD:C_0603_1608Metric                             | 22uF   | CL10A226MQ8NRNC       | SAMSUNG(三星)         | C59461        | LCSC     |            | Capacitors:Multilayer Ceramic Capacitors MLCC - SMD/SMT          |
+| 6   | 1        | 19-217/BHC-ZL1M2RY/3T | D1                                           | LED_SMD:LED_0603_1608Metric                                 |        | 19-217/BHC-ZL1M2RY/3T | EVERLIGHT(亿光)       | C72041        | LCSC     |            | Optoelectronics:LED Indication - Discrete                        |
+| 7   | 1        | KT-0603R              | D2                                           | LED_SMD:LED_0603_1608Metric                                 |        | KT-0603R              | KENTO               | C2286         | LCSC     |            | Optoelectronics:LED Indication - Discrete                        |
+| 8   | 1        | TYPE-C-31-M-12        | J1                                           | Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12           |        | TYPE-C-31-M-12        | 韩国韩荣                | C165948       | LCSC     |            | Connectors:USB Connectors                                        |
+| 9   | 2        | 2.54-1*20             | J2,J3                                        | Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical  |        | 2.54-1*20             | ZHOURI(洲日)          | C5156618      | LCSC     |            | Connectors:Pin Headers                                           |
+| 10  | 1        | 2.54-1*3P针            | J4                                           | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical  |        | 2.54-1*3P针            | BOOMELE(博穆精密)       | C49257        | LCSC     |            | Connectors:Pin Headers                                           |
+| 11  | 1        | 3.9uH                 | L1                                           | Inductor_SMD:L_Taiyo-Yuden_NR-40xx_HandSoldering            | 3.9uH  | ANR4030T3R9M          | APV(爱普微)            | C6808101      | LCSC     |            | Inductors, Coils, Chokes:Power Inductors                         |
+| 12  | 2        | 5.1kΩ                 | R1,R2                                        | Resistor_SMD:R_0402_1005Metric                              | 5.1kΩ  | 0402WGF5101TCE        | UNI-ROYAL(厚声)       | C25905        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 13  | 3        | 1kΩ                   | R3,R6,R13                                    | Resistor_SMD:R_0402_1005Metric                              | 1kΩ    | 0402WGF1001TCE        | UNI-ROYAL(厚声)       | C11702        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 14  | 2        | 27Ω                   | R4,R5                                        | Resistor_SMD:R_0402_1005Metric                              | 27Ω    | 0402WGF270JTCE        | UNI-ROYAL(厚声)       | C25100        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 15  | 7        | 10kΩ                  | R7,R9,R10,R11,R12,R14,R15                    | Resistor_SMD:R_0402_1005Metric                              | 10kΩ   | 0402WGF1002TCE        | UNI-ROYAL(厚声)       | C25744        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 16  | 1        | 470Ω                  | R8                                           | Resistor_SMD:R_0402_1005Metric                              | 470Ω   | 0402WGF4700TCE        | UNI-ROYAL(厚声)       | C25117        | LCSC     |            | Resistors:Chip Resistor - Surface Mount                          |
+| 17  | 3        | SKRKAHE020            | SW1,SW2,SW3                                  | Button_Switch_SMD:SW_Push_SPST_NO_Alps_SKRK                 |        | SKRKAHE020            | ALPSALPINE(阿尔卑斯阿尔派) | C202388       | LCSC     |            | Switches:Tactile Switches                                        |
+| 18  | 1        | RP2040                | U1                                           | Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm         |        | RP2040                | Raspberry Pi(树莓派)   | C2040         | LCSC     |            | Embedded Processors & Controllers:Microcontrollers (MCU/MPU/SOC) |
+| 19  | 1        | AP63203WU-7           | U2                                           | Package_TO_SOT_SMD:TSOT-23-6                                |        | AP63203WU-7           | DIODES(美台)          | C780769       | LCSC     |            | Power Management (PMIC):DC-DC Converters                         |
+| 20  | 1        | W25Q16JVZPIQ          | U3                                           | Package_SON:Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm     |        | W25Q16JVZPIQ          | Winbond(华邦)         | C2456208      | LCSC     |            | Memory:NOR FLASH                                                 |
+| 21  | 1        | 2.4GHz                | U4                                           | ESP32-C3-MINI-1_HandSoldering:ESP32-C3-MINI-1_HandSoldering | 2.4GHz | ESP32-C3-MINI-1-H4X   | ESPRESSIF(乐鑫)       | C41349510     | LCSC     |            | IoT/Communication Modules:WiFi Modules                           |
+| 22  | 1        | USBLC6-2SC6           | U5                                           | Package_TO_SOT_SMD:SOT-23-6                                 |        | USBLC6-2SC6           | TECH PUBLIC(台舟)     | C2827654      | LCSC     |            | Circuit Protection:ESD and Surge Protection (TVS/ESD)            |
+| 23  | 1        | 12MHz                 | Y1                                           | Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm                     | 12MHz  | X322512MSB4SI         | YXC(扬兴晶振)           | C9002         | LCSC     |            | Crystals, Oscillators, Resonators:Crystals                       |
+
+Saved the full BOM, LCSC BOM, and PCB renders.
+
+I also started rewriting the README.md.
+
+Here's the lapse of today's session: [HDX-LPS-12-D12](https://lapse.hackclub.com/timelapse/e7AA5IgcOl8N)
+
+**Total time spent: 3h 30m**
+
+---
+
+# Day 13 — 30.12.2026: 
+
+
+
+Here's the lapse of today's session: [HDX-LPS-13-D13]()
+
+**Total time spent: 0h 00m**
 
 ---

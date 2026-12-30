@@ -1,10 +1,8 @@
 # HackroDevX
 
-An open-source RP2040 development board with USB-C power/programming, onboard QSPI flash, and a Raspberry Pi Pico-compatible pinout. Built by following Hack Club's ["Custom Devboard"](https://blueprint.hackclub.com/starter-projects/devboard) starter project guide, entirely in KiCad. This is my first custom PCB from schematic to fabrication.
+An open-source development board based on the Raspberry Pi RP2040 SoC, with an ESP32-C3-MINI-1-H4X 2.4 GHz Wi-Fi and Bluetooth 5 module and USB-C connectivity. Built mostly by following Hack Club's ["Custom Devboard"](https://blueprint.hackclub.com/starter-projects/devboard) starter project guide.
 
-> Full day-by-day design log, decisions, and mistakes: [Engineering Log.md](https://github.com/SunritHazra/HackroDevX/blob/main/Engineering%20Log.md) (see also [JOURNAL.md](https://github.com/SunritHazra/HackroDevX/blob/main/JOURNAL.md) and [Fabrication Log.md](https://github.com/SunritHazra/HackroDevX/blob/main/Fabrication%20Log.md))
-
-**Project stats:** 5 build-log days · ~25h 00m total design time · 100% designing progress, 0% building progress (as of the latest journal entry — board is ordered for PCBA, not yet assembled)
+> Full day-by-day design log, decisions, and mistakes: [JOURNAL.md](https://github.com/SunritHazra/HackroDevX/blob/main/JOURNAL.md)
 
 **On the name:** Follows the author's personal naming convention for electronics projects — "Hackro" as the base word, a short form of the project's defining trait ("Dev", for devboard), and a single trailing letter — giving **HackroDevX**.
 
@@ -14,15 +12,15 @@ An open-source RP2040 development board with USB-C power/programming, onboard QS
 
 ### Top View
 
-<img width="7022" height="3946" alt="image" src="https://github.com/user-attachments/assets/997912ea-3731-4e7b-9a0e-ccec70039612" />
+
 
 ### 45° View
 
-<img width="7022" height="3574" alt="image" src="https://github.com/user-attachments/assets/493d9063-28ac-43dd-95dd-3859817c3664" />
+
 
 ### Bottom Corner View
 
-<img width="7022" height="3946" alt="image" src="https://github.com/user-attachments/assets/bb802b93-17bc-4dbc-b5d8-e8722c020aec" />
+
 
 ---
 
@@ -32,7 +30,7 @@ An open-source RP2040 development board with USB-C power/programming, onboard QS
 
 Full Schematic
 
-<img width="3507" height="2480" alt="image" src="https://github.com/user-attachments/assets/87e17fab-7517-4859-926c-69159146e878" />
+
 
 The schematic follows the five functional blocks the guide breaks a devboard into: power/decoupling, USB-C, the crystal oscillator, QSPI flash storage, and the I/O breakout, all wired around a central RP2040.
 
@@ -65,23 +63,23 @@ Designed for rugged reliability and high-profile ergonomics using the custom foo
 
 KiCad PCB Window
 
-<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/7b7b040c-b52c-425d-bea4-ca3c3a2f39fd" />
+
 
 KiCad PCB Render
 
-<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/cd6ae476-6bf8-48e4-a316-adfa66708d10" />
+
 
 KiCad PCBA Render
 
-<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/8a108f63-0907-46a7-a68a-bdd436f26beb" />
+
 
 KiCad PCB Back Side
 
-<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/cd2d73f4-5732-4cf0-8977-2a22baa7af7f" />
+
 
 KiCad PCBA Back Side
 
-<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/f7d1f329-c52f-4a26-9aa8-b0bc2ce1607e" />
+
 
 - **Design files:** [`/PCBA`](./PCBA)
 
