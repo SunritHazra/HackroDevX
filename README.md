@@ -82,24 +82,20 @@ KiCad PCB Window
 
 ## Design Notes
 
-**Board Size:** The board outline follows the guide's Pico-shaped form factor, sized **21mm × 51.5mm** (slightly longer than the guide's reference 21×51mm outline).
-
-**Crystal load capacitance:** swapping to a different crystal part than the guide's reference meant the load capacitors had to be bumped from 15pF to 33pF to match its datasheet load capacitance.
-
-**ERC net conflict:** an early wiring mistake merged the LDO's output and the RP2040's VREG_VOUT onto the same net (both flagged as power outputs), caused by using a slightly different LDO symbol than the guide's. Fixed by re-tracing the actual intended connections.
-
-**Silkscreen:** reference designators and values were batch-moved from the `F.Fab` layer to `F.Silkscreen` using KiCad's footprint text field batch update (filtered by layer, applied to functional text items). Less-useful `C#`/`R#` labels on small passives were deleted for a cleaner look, and bottom-side GPIO labels were checked for correct mirroring/orientation. The Hack Club "Orpheus" flag logo was thresholded through KiCad's Image Converter and placed on the silkscreen next to a `HackroDevX` text label and the author's name.**Silkscreen:** reference designators and values were batch-moved from the `F.Fab` layer to `F.Silkscreen` using KiCad's footprint text field batch update (filtered by layer, applied to functional text items). Less-useful `C#`/`R#` labels on small passives were deleted for a cleaner look, and bottom-side GPIO labels were checked for correct mirroring/orientation. The Hack Club "Orpheus" flag logo was thresholded through KiCad's Image Converter and placed on the silkscreen next to a `HackroDevX` text label and the author's name.
+**Board Size:** The board outline initially followed the guide's Pico-shaped form factor, but was later changed to **25 x 51 mm**.
 
 **Platform:** The schematic was drawn; the PCB was routed entirely; and the footprints were selected entirely in KiCad, but the components were added through Device Standardization of EasyEDA.
+
+**Silkscreen:** reference designators and values were batch-moved from the `F.Fab` layer to `F.Silkscreen` using KiCad's footprint text field batch update (filtered by layer, applied to functional text items). Less-useful `C#`/`R#` labels on small passives were deleted for a cleaner look, and bottom-side GPIO labels were checked for correct mirroring/orientation.
 
 ---
 
 ## Fabrication
 
-- **Electrical Rule Check (ERC)** run after the schematic was completed.
-- **Design Rule Check (DRC)** run after routing and ground pour, with thermal-relief/clearance errors resolved before export.
-- **Gerber export:** full fabrication output (gerbers, drill files, footprint position files) exported from KiCad `9.0.7`.
-- **CPL/BOM formatting for JLCPCB:** the CPL (`top-pos`) file headers were renamed `Ref → Designator`, `PosX → Mid X`, `PosY → Mid Y`, `Rot → Rotation`, `Side → Layer`, and the BOM's `Designation` column renamed to `Comment`, per JLCPCB's expected format.
+- **Electrical Rule Check (ERC)** was run several times after the schematic was completed to ensure electrical sanity.
+- **Design Rule Check (DRC)** was run after routing and ground pour, obviously because I needed it to proceed to fabrication outputs.
+- **Gerber export:** full fabrication output (gerbers, drill files, footprint position files) exported initially from KiCad, but later from EasEDA Pro.
+- **CPL/BOM formatting for JLCPCB:** initially the CPL (`top-pos`) file headers were renamed `Ref → Designator`, `PosX → Mid X`, `PosY → Mid Y`, `Rot → Rotation`, `Side → Layer`, and the BOM's `Designation` column was renamed to `Comment`, per JLCPCB's expected format, even though I later directly ordered from EasyEDA Pro as it was easy.
 
 Design files: [`/PCBA`](https://github.com/SunritHazra/HackroDevX/tree/main/PCBA)
 
@@ -147,7 +143,7 @@ Full sourcing sheet: [`/Bill of Materials`](https://github.com/SunritHazra/Hackr
 
 ## AI Usage
 
-The schematic, footprint selection, PCB layout, routing, and all fabrication decisions were done manually by following the Hack Club guide and the RP2040 datasheet. AI tools were used only in a supporting role — for example, researching general approaches to fixing a stubborn DRC thermal-relief/clearance error, and for helping structure and write up this documentation.
+The schematic, footprint selection, PCB layout, routing, and all fabrication decisions were done manually by following the Hack Club guide and several datasheets and online materials. AI tools were used only in a supporting role, to eliminate errors, search for the right online guides/datasheets, search for components (and selection), check the sanity of the schematic and routing, and explain to me what on earth I was even about to make.
 
 ---
 
