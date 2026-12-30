@@ -4,7 +4,7 @@ An open-source development board based on the Raspberry Pi RP2040 SoC, with an E
 
 > Full day-by-day design log, decisions, and mistakes: [JOURNAL.md](https://github.com/SunritHazra/HackroDevX/blob/main/JOURNAL.md)
 
-**On the name:** It follows my personal naming convention: "Hackro" as the base word, a short form of the project's defining trait ("Dev" for devboard), and a single trailing letter, resulting in **HackroDevX**.
+The name follows my personal naming convention: "Hackro" as the base word, a short form of the project's defining trait ("Dev" for devboard), and a single trailing letter, resulting in **HackroDevX**.
 
 ---
 
