@@ -447,7 +447,7 @@ Here's the lapse of today's session: [HDX-LPS-11-D11](https://lapse.hackclub.com
 
 ---
 
-# Day 12 — 22.12.2026: 
+# Day 12 — 22.12.2026: Assigning Rest LCSC Part Numbers
 
 In the last session, I had assigned the LCSC part to 8 components. I did the rest today.
 
